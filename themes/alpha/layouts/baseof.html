@@ -1,5 +1,9 @@
+{{- $colorScheme := lower (site.Params.colorScheme | default "coffee") -}}
+{{- if not (in (slice "coffee" "classic") $colorScheme) -}}
+  {{- $colorScheme = "coffee" -}}
+{{- end -}}
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}">
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}" data-color-scheme="{{ $colorScheme }}">
 <head>
   {{ partial "head.html" . }}
 </head>

@@ -3,5 +3,8 @@
     <span class="brand-mark" aria-hidden="true">c.</span>
     <span>{{ site.Title }}</span>
   </a>
-  {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="{{ site.Home.RelPermalink }}#services">Services</a>
+    <a href="{{ site.Home.RelPermalink }}#contact">Contact</a>
+  </nav>
 </div>

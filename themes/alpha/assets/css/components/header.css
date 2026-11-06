@@ -1,9 +1,10 @@
 .site-header {
-  border-bottom: 1px solid var(--color-line);
+  position: relative;
+  z-index: 1;
 }
 
 .header-inner {
-  min-height: 5.5rem;
+  min-height: 5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,7 +15,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  color: var(--color-ink);
+  color: var(--color-primary);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -23,8 +24,8 @@
 
 .brand-mark {
   display: grid;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   place-items: center;
   border-radius: 50%;
   background: var(--color-accent);
@@ -34,40 +35,27 @@
   font-weight: 700;
 }
 
-.site-nav ul {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .site-nav a {
-  color: var(--color-muted);
+  color: var(--color-ink);
   font-size: 0.875rem;
   text-decoration: none;
   transition: color 160ms ease;
 }
 
 .site-nav a:hover,
-.site-nav a.active {
-  color: var(--color-ink);
+.site-nav a:last-child {
+  color: var(--color-accent);
 }
 
 @media (max-width: 520px) {
   .header-inner {
-    min-height: 4.5rem;
+    min-height: 4rem;
     gap: 1rem;
   }
 
   .site-brand {
     gap: 0.5rem;
     font-size: 0.875rem;
-  }
-
-  .site-nav ul {
-    gap: 0.8rem;
   }
 
   .site-nav a {

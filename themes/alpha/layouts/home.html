@@ -1,23 +1,61 @@
 {{ define "main" }}
   <section class="hero container">
     <div class="hero-copy">
-      <p class="eyebrow">Software design &amp; engineering</p>
-      <h1>Make good ideas work.</h1>
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent software studio</p>
+      <h1>Good ideas, made <em>real.</em></h1>
       <div class="hero-description">{{ .Content }}</div>
-      <a class="button" href="{{ "/posts/" | relURL }}">Explore our notes <span aria-hidden="true">→</span></a>
+      <a class="button" href="#contact">Let’s make something <span aria-hidden="true">↗</span></a>
+      <p class="hero-footnote">Thoughtful work. No extra fuss.</p>
     </div>
-    {{ with site.GetPage "/posts/post-3" }}
-      {{ with .Resources.GetMatch "bryce-canyon.jpg" }}
-        <figure class="hero-image">
-          <img src="{{ .RelPermalink }}" alt="Snow-dusted red rock cliffs and hoodoos at Bryce Canyon National Park" width="{{ .Width }}" height="{{ .Height }}">
-          <figcaption>A little perspective from the places we explore.</figcaption>
-        </figure>
-      {{ end }}
-    {{ end }}
+    <figure class="hero-art" aria-label="An illustrated cup of coffee, ready for a fresh idea">
+      <div class="art-topline"><span>THE DAILY BUILD</span><span>NO. 001</span></div>
+      <svg class="coffee-cup" viewBox="0 0 480 420" role="img" aria-labelledby="cup-title">
+        <title id="cup-title">A freshly brewed cup</title>
+        <path class="steam" d="M183 115c-24-29 20-37-2-67m55 67c-23-29 20-37-2-67m54 67c-24-29 20-37-2-67" />
+        <ellipse class="saucer" cx="239" cy="324" rx="151" ry="28" />
+        <path class="cup-handle" d="M344 191h26c39 0 39 76 0 76h-33" />
+        <path class="cup" d="M126 156h221l-22 143c-3 20-20 34-40 34h-98c-20 0-37-14-40-34l-21-143Z" />
+        <ellipse class="coffee" cx="237" cy="158" rx="111" ry="25" />
+        <path class="cup-detail" d="M178 219c15 12 27 12 42 0s27-12 42 0 27 12 42 0" />
+        <circle class="coffee-bean" cx="238" cy="158" r="13" />
+        <path class="bean-seam" d="m233 149 10 18" />
+      </svg>
+      <div class="art-caption"><span>A good place to start</span><span class="caption-mark" aria-hidden="true">✳</span></div>
+      <span class="art-sticker">BREW<br>BETTER<br>THINGS</span>
+    </figure>
   </section>
 
-  <section class="studio-note container" aria-label="What we do">
-    <p>From the first sketch to the final release, we make digital products feel clear, useful, and considered.</p>
-    <a href="{{ "/posts/" | relURL }}">See what we’re thinking <span aria-hidden="true">↗</span></a>
+  <section class="services container" id="services" aria-labelledby="services-title">
+    <div class="section-heading">
+      <p class="eyebrow">A little help, right when you need it</p>
+      <h2 id="services-title">From first thought to shipped thing.</h2>
+    </div>
+    <div class="service-list">
+      <article class="service-card">
+        <span class="service-number">01</span>
+        <h3>Build with care</h3>
+        <p>Well-crafted web products and software, made to solve real problems and hold up over time.</p>
+      </article>
+      <article class="service-card">
+        <span class="service-number">02</span>
+        <h3>Find your direction</h3>
+        <p>Practical technical guidance to turn a tangle of ideas into a clear, doable next step.</p>
+      </article>
+      <article class="service-card">
+        <span class="service-number">03</span>
+        <h3>Make it work better</h3>
+        <p>A fresh set of eyes on your systems, team workflows, and the parts that have gotten a little stuck.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact-band" id="contact" aria-labelledby="contact-title">
+    <div class="contact-inner container">
+      <div>
+        <p class="eyebrow">Got a good one brewing?</p>
+        <h2 id="contact-title">Let’s talk it over.</h2>
+      </div>
+      <a class="contact-link" href="mailto:hello@cafecito.software">Say hello <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 {{ end }}

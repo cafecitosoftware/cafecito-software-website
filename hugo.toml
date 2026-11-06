@@ -2,3 +2,8 @@ baseURL = 'https://example.org/'
 locale = 'en-us'
 title = 'Cafecito Software'
 theme = 'alpha'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  # Choose "coffee" or "classic".
+  colorScheme = 'coffee'
