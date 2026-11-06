@@ -11,7 +11,7 @@ I do not track visitors on this website. Cafecito Software does not use analytic
 
 The website hosting provider may process basic technical information, such as your IP address, browser, requested page, and the time of your visit, to deliver and secure the website. The provider may keep server logs under its own privacy and retention practices. Cafecito Software does not use those logs to track visitors.
 
-This website has no contact form and does not require an account. If you email [hello@cafecito.software](mailto:hello@cafecito.software), I receive the email address and any information you choose to include so I can respond. Your email provider also processes that message under its own privacy policy.
+This website has no contact form and does not require an account.
 
 ## Cookies and analytics
 
