@@ -32,6 +32,10 @@ hugo --minify
 
 The generated site is written to `public/`.
 
+## Deployment
+
+The GitHub Actions workflow builds the site on pull requests and deploys it to GitHub Pages when changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
 ## Privacy
 
 The site does not include analytics, advertising pixels, or tracking cookies.
