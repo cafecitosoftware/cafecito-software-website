@@ -3,9 +3,10 @@ locale = 'en-us'
 title = 'Cafecito Software'
 theme = 'alpha'
 disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
 
 [params]
-  description = 'Cafecito Software is an independent software studio building thoughtful digital products with care.'
+  description = 'Cafecito Software is an independent software studio building custom software and digital products with dependable engineering and thoughtful care, from idea through launch.'
   # Choose "coffee" or "classic".
   colorScheme = 'coffee'
 

@@ -1,6 +1,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s | %s" .Title site.Title }}{{ end }}</title>
-<meta name="description" content="{{ .Description | default site.Params.description }}">
+{{- $title := printf "%s | %s" .Title site.Title -}}
+<title>{{ $title }}</title>
+{{- $description := .Description | default site.Params.description -}}
+{{- $language := site.Language.Locale -}}
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace $language "-" "_" }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{- $organizationID := printf "%s#organization" site.BaseURL -}}
+{{- $websiteID := printf "%s#website" site.BaseURL -}}
+{{- $organization := dict "@type" "Organization" "@id" $organizationID "name" site.Title "url" site.BaseURL "description" site.Params.description -}}
+{{- $website := dict "@type" "WebSite" "@id" $websiteID "url" site.BaseURL "name" site.Title "description" site.Params.description "publisher" (dict "@id" $organizationID) "inLanguage" $language -}}
+{{- $webpage := dict "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" .Title "description" $description "isPartOf" (dict "@id" $websiteID) "about" (dict "@id" $organizationID) "inLanguage" $language -}}
+{{- $schema := dict "@context" "https://schema.org" "@graph" (slice $organization $website $webpage) -}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}
