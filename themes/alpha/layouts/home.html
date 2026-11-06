@@ -1,9 +1,23 @@
 {{ define "main" }}
-  {{ .Content }}
-  {{ range site.RegularPages }}
-    <section>
-      <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
-      {{ .Summary }}
-    </section>
-  {{ end }}
+  <section class="hero container">
+    <div class="hero-copy">
+      <p class="eyebrow">Software design &amp; engineering</p>
+      <h1>Make good ideas work.</h1>
+      <div class="hero-description">{{ .Content }}</div>
+      <a class="button" href="{{ "/posts/" | relURL }}">Explore our notes <span aria-hidden="true">→</span></a>
+    </div>
+    {{ with site.GetPage "/posts/post-3" }}
+      {{ with .Resources.GetMatch "bryce-canyon.jpg" }}
+        <figure class="hero-image">
+          <img src="{{ .RelPermalink }}" alt="Snow-dusted red rock cliffs and hoodoos at Bryce Canyon National Park" width="{{ .Width }}" height="{{ .Height }}">
+          <figcaption>A little perspective from the places we explore.</figcaption>
+        </figure>
+      {{ end }}
+    {{ end }}
+  </section>
+
+  <section class="studio-note container" aria-label="What we do">
+    <p>From the first sketch to the final release, we make digital products feel clear, useful, and considered.</p>
+    <a href="{{ "/posts/" | relURL }}">See what we’re thinking <span aria-hidden="true">↗</span></a>
+  </section>
 {{ end }}
