@@ -32,13 +32,7 @@ hugo --minify
 
 The generated site is written to `public/`.
 
-## Google Analytics
+## Privacy
 
-The Alpha theme renders Hugo's Google Analytics integration when a measurement
-ID is configured. Add your Google Analytics 4 ID to `hugo.toml`:
-
-```toml
-[services]
-  [services.googleAnalytics]
-    ID = 'G-XXXXXXXXXX'
-```
+The site does not include analytics, advertising pixels, or tracking cookies.
+The Privacy Policy is linked in the main navigation and footer.

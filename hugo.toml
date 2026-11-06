@@ -1,24 +1,26 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://cafecito.software/'
 locale = 'en-us'
 title = 'Cafecito Software'
 theme = 'alpha'
 disableKinds = ['taxonomy', 'term']
 
 [params]
+  description = 'Cafecito Software is an independent software studio building thoughtful digital products with care.'
   # Choose "coffee" or "classic".
   colorScheme = 'coffee'
 
 [menus]
   [[menus.main]]
-    name = 'Services'
-    url = '/#services'
+    name = 'Home'
+    pageRef = '/'
     weight = 10
 
   [[menus.main]]
-    name = 'Contact'
-    url = '/#contact'
+    name = 'Privacy'
+    pageRef = '/privacy'
     weight = 20
 
-[services]
-  [services.googleAnalytics]
-    ID = 'G-N5K7QLBDGC'
+  [[menus.main]]
+    name = 'AI Usage'
+    pageRef = '/ai-usage'
+    weight = 30
