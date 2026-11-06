@@ -2,6 +2,10 @@
 
 A starter Hugo website template for Cafecito Software, developed inside a VS Code Dev Container.
 
+## Site structure
+
+The `alpha` theme contains reusable layouts and assets. Site-specific content, configuration, and layout overrides live at the project root (`content/`, `hugo.toml`, and `layouts/`).
+
 ## Requirements
 
 - Docker Desktop (or another Docker-compatible runtime)
@@ -27,3 +31,14 @@ hugo --minify
 ```
 
 The generated site is written to `public/`.
+
+## Google Analytics
+
+The Alpha theme renders Hugo's Google Analytics integration when a measurement
+ID is configured. Add your Google Analytics 4 ID to `hugo.toml`:
+
+```toml
+[services]
+  [services.googleAnalytics]
+    ID = 'G-XXXXXXXXXX'
+```

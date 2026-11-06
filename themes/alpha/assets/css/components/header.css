@@ -42,6 +42,14 @@
   transition: color 160ms ease;
 }
 
+.site-nav ul {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .site-nav a:hover,
 .site-nav a:last-child {
   color: var(--color-accent);
@@ -60,5 +68,9 @@
 
   .site-nav a {
     font-size: 0.8rem;
+  }
+
+  .site-nav ul {
+    gap: 1rem;
   }
 }

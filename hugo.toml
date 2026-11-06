@@ -7,3 +7,18 @@ disableKinds = ['taxonomy', 'term']
 [params]
   # Choose "coffee" or "classic".
   colorScheme = 'coffee'
+
+[menus]
+  [[menus.main]]
+    name = 'Services'
+    url = '/#services'
+    weight = 10
+
+  [[menus.main]]
+    name = 'Contact'
+    url = '/#contact'
+    weight = 20
+
+[services]
+  [services.googleAnalytics]
+    ID = 'G-N5K7QLBDGC'

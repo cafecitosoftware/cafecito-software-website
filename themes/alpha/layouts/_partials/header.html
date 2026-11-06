@@ -1,10 +1,6 @@
 <div class="header-inner container">
   <a class="site-brand" href="{{ site.Home.RelPermalink }}">
-    <span class="brand-mark" aria-hidden="true">c.</span>
     <span>{{ site.Title }}</span>
   </a>
-  <nav class="site-nav" aria-label="Main navigation">
-    <a href="{{ site.Home.RelPermalink }}#services">Services</a>
-    <a href="{{ site.Home.RelPermalink }}#contact">Contact</a>
-  </nav>
+  {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
 </div>

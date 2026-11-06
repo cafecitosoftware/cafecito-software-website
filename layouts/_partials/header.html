@@ -1,0 +1,7 @@
+<div class="header-inner container">
+  <a class="site-brand" href="{{ site.Home.RelPermalink }}">
+    <span class="brand-mark" aria-hidden="true">c.</span>
+    <span>{{ site.Title }}</span>
+  </a>
+  {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+</div>
