@@ -1,20 +1,16 @@
-name: Hugo CI and Pages
+name: Hugo CI
 on:
   pull_request:
-  push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: hugo-${{ github.ref }}
-  cancel-in-progress: false
+  group: hugo-ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,32 +25,3 @@ jobs:
         run: |
           hugo --minify --panicOnWarning
           python3 scripts/check_site.py public --prefix /cafecito-software-website/
-      - name: Configure GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/configure-pages@v6
-        id: pages
-      - name: Confirm default Pages URL
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        env:
-          PAGES_URL: ${{ steps.pages.outputs.base_url }}
-        run: |
-          test "${PAGES_URL%/}" = "https://cafecitosoftware.github.io/cafecito-software-website"
-      - name: Upload validated Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: validate
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5
