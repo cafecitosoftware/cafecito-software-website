@@ -1,4 +1,4 @@
-name: Hugo CI
+name: Hugo CI and Pages
 on:
   pull_request:
   push:
@@ -6,22 +6,55 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: hugo-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Install Hugo Extended
         run: |
           curl --fail --silent --show-error --location https://github.com/gohugoio/hugo/releases/download/v0.147.9/hugo_extended_0.147.9_linux-amd64.tar.gz -o /tmp/hugo.tar.gz
           tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
           sudo install /tmp/hugo /usr/local/bin/hugo
           hugo version
-      - name: Build and validate root deployment
+      - name: Build and validate GitHub Pages site
         run: |
           hugo --minify --panicOnWarning
-          python3 scripts/check_site.py public
-      - name: Validate GitHub Pages subpath
+          python3 scripts/check_site.py public --prefix /cafecito-software-website/
+      - name: Configure GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+        id: pages
+      - name: Confirm default Pages URL
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          hugo --minify --panicOnWarning --baseURL https://cafecitosoftware.github.io/cafecito-software-website/ --destination public-subpath
-          python3 scripts/check_site.py public-subpath --prefix /cafecito-software-website/
+          test "${PAGES_URL%/}" = "https://cafecitosoftware.github.io/cafecito-software-website"
+      - name: Upload validated Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
