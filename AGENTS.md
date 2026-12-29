@@ -6,6 +6,7 @@
 - Use page-relative URLs via Hugo helpers; verify the default GitHub Pages project subpath. Do not configure a custom domain or add a CNAME file until explicitly requested.
 - Preserve accessible semantic markup, keyboard navigation, responsive design, and reduced-motion support.
 - Do not add analytics, third-party scripts, cookies, tracking pixels, or personal contact information or personal/professional profile links without explicit approval.
+- Keep unique search titles and descriptions, canonical project URLs, discoverable RSS, accurate schema metadata, and sitemap coverage. No fabricated reviews, keyword stuffing, or search-console verification without approval.
 - Verify project claims against their source repositories. Keep image credits and license notices.
 - Run `hugo --minify --panicOnWarning` and `python3 scripts/check_site.py public --prefix /cafecito-software-website/` before opening PRs. Update CHANGELOG for meaningful changes.
 - Keep CI (`ci.yml`) and Pages deployment (`deploy.yml`) separate. CI runs on PRs targeting main; deployment runs only from main and independently builds and validates before uploading. Keep Hugo versions and validation commands identical in both workflows.

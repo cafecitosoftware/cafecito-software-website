@@ -1,15 +1,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+{{ $title := cond .IsHome (.Params.seoTitle | default site.Title) (printf "%s | %s" (.Params.seoTitle | default .Title) site.Title) }}
+{{ if eq .Kind "404" }}{{ $title = "Page not found | Cafecito Software" }}{{ end }}
 {{ $description := .Description | default site.Params.description }}
+{{ if eq .Kind "404" }}{{ $description = "The requested Cafecito Software page could not be found. Return home to explore our projects and updates." }}{{ end }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex, follow">{{ end }}
 <meta property="og:type" content="{{ if eq .Section "blog" }}{{ if .IsPage }}article{{ else }}website{{ end }}{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="en_US">
+{{ if and (eq .Section "blog") .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"><meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
 <meta name="twitter:card" content="summary_large_image">
 {{ with .Params.cover | default site.Params.socialImage }}
 <meta property="og:image" content="{{ . | absURL }}">
@@ -23,11 +28,8 @@
 <meta property="og:image:alt" content="{{ .Params.coverAlt | default "Cafecito Software Moka pot logo and wordmark" }}">
 <meta name="twitter:image:alt" content="{{ .Params.coverAlt | default "Cafecito Software Moka pot logo and wordmark" }}">
 <meta name="color-scheme" content="light dark">
-{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ .Permalink }}">{{ end }}
+{{ with site.GetPage "/blog" }}{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="Cafecito Software Blog RSS" href="{{ .Permalink }}">{{ end }}{{ end }}
 {{ $css := resources.Get "scss/main.scss" | css.Sass | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ with resources.Get "js/theme-init.js" }}<script src="{{ .RelPermalink }}"></script>{{ end }}
-{{ $org := dict "@type" "Organization" "name" site.Title "url" site.BaseURL "logo" ("images/brand/logo-1024.png" | absURL) "sameAs" (slice "https://github.com/cafecitosoftware") }}
-{{ $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.BaseURL "publisher" $org }}
-{{ if and (eq .Section "blog") .IsPage }}{{ $schema = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "publisher" $org }}{{ end }}
-<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{ partial "structured-data.html" (dict "page" . "title" $title "description" $description) }}

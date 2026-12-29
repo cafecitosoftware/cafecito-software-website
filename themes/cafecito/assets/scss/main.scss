@@ -51,3 +51,5 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.13;letter-spa
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 .project-preview{margin:40px 0}.project-preview>p,.project-preview figcaption{color:var(--muted)}.project-preview figure{margin:24px 0}.project-preview img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px}.project-preview figcaption{font-size:.9rem;margin-top:8px}
+
+.breadcrumbs{margin:0 0 20px;font-size:.875rem;color:var(--muted);display:block}.breadcrumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.breadcrumbs li+li::before{content:'/';margin-right:8px;color:var(--muted)}.breadcrumbs a{color:var(--accent);font-weight:600;text-decoration:underline}.breadcrumbs li[aria-current]{overflow-wrap:anywhere}
