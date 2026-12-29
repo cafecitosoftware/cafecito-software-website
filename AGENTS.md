@@ -8,4 +8,5 @@
 - Do not add analytics, third-party scripts, cookies, tracking pixels, or personal contact information without explicit approval.
 - Verify project claims against their source repositories. Keep image credits and license notices.
 - Run `hugo --minify --panicOnWarning` and `python3 scripts/check_site.py public --prefix /cafecito-software-website/` before opening PRs. Update CHANGELOG for meaningful changes.
+- Keep CI (`ci.yml`) and Pages deployment (`deploy.yml`) separate. CI runs on PRs targeting main; deployment runs only from main and independently builds and validates before uploading. Keep Hugo versions and validation commands identical in both workflows.
 - Never commit generated `public/` files, credentials, or local environment state.

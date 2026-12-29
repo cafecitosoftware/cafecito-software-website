@@ -31,7 +31,14 @@ Create a project with `hugo new content projects/my-project/index.md`. Supply it
 
 Live site: [Cafecito Software](https://cafecitosoftware.github.io/cafecito-software-website/).
 
-A single workflow validates pull requests and builds and deploys the site automatically when changes are merged into main. Manual runs from main can also deploy. In **Settings → Pages → Build and deployment**, select **GitHub Actions**. The default GitHub Pages project URL is configured in `hugo.yaml`; do not configure a custom domain or add a CNAME file until explicitly requested.
+Two workflows have distinct responsibilities:
+
+- **Hugo CI** (`ci.yml`): builds and validates pull requests targeting `main`. It can also be run manually and has no Pages deployment permissions.
+- **Deploy Hugo to GitHub Pages** (`deploy.yml`): builds, validates, and publishes pushes to `main`, including merged pull requests. Manual runs deploy only from `main`. The build must pass before deployment runs.
+
+Keep the Hugo version and validation command consistent across both workflows. Configure the `validate` status check from Hugo CI as a required check in the main branch ruleset if it is not already required.
+
+ In **Settings → Pages → Build and deployment**, select **GitHub Actions**. The default GitHub Pages project URL is configured in `hugo.yaml`; do not configure a custom domain or add a CNAME file until explicitly requested.
 
 Review the workflow results in Actions after merging. A release tag is not required for a deployment.
 
