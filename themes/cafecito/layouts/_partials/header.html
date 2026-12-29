@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="{{ "" | relURL }}" class="brand" aria-label="Cafecito Software home"><span class="brand-mark" aria-hidden="true">C.</span><span>Cafecito<span class="brand-sub">Software</span></span></a>
+    <nav aria-label="Main navigation">
+      {{ $page := . }}
+      {{ range site.Menus.main }}
+      <a href="{{ .URL }}" {{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }}aria-current="{{ if $page.IsMenuCurrent "main" . }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+    <button class="theme-toggle" type="button" hidden aria-label="Switch color theme"><span aria-hidden="true" data-theme-icon>☾</span><span data-theme-label>Dark</span></button>
+  </div>
+</header>

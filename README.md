@@ -1,42 +1,38 @@
-# Cafecito Software - Hugo Template
+# Cafecito Software website
 
-A starter Hugo website template for Cafecito Software, developed inside a VS Code Dev Container.
+The official website of Cafecito Software, an independent software studio. The initial release showcases [Oreo Flavors](https://github.com/cafecitosoftware/oreo-flavors) only.
 
-## Site structure
+## Development
 
-The `alpha` theme contains reusable layouts and assets. Site-specific content, configuration, and layout overrides live at the project root (`content/`, `hugo.toml`, and `layouts/`).
+Requirements: Hugo Extended **0.147.9**, Python 3 (for validation), and Git. Alternatively open the repository in VS Code with the Dev Containers extension.
 
-## Requirements
-
-- Docker Desktop (or another Docker-compatible runtime)
-- Visual Studio Code
-- VS Code **Dev Containers** extension
-- Git
-
-## Open the project
-
-1. Clone this repository.
-2. Open the folder in VS Code.
-3. When prompted, select **Reopen in Container**. Or open the Command Palette and run **Dev Containers: Reopen in Container**.
-4. Start Hugo:
-   ```bash
-   hugo server --bind 0.0.0.0
-   ```
-5. Open http://localhost:1313.
-
-## Create a production build
-
-```bash
-hugo --minify
+```sh
+hugo server --bind 0.0.0.0
 ```
 
-The generated site is written to `public/`.
+Open http://localhost:1313.
+
+```sh
+hugo --minify --panicOnWarning
+python3 scripts/check_site.py public
+```
+
+## Structure
+
+- `content/` — editable pages, blog entries, project bundles.
+- `themes/cafecito/` — bespoke templates, SCSS and browser scripts.
+- `data/social.yaml` — official social links.
+- `scripts/check_site.py` — rendered-site checks (including internal links).
+- `.github/workflows/` — build validation and release deployment.
+
+Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. Review drafts before publishing.
 
 ## Deployment
 
-The GitHub Actions workflow builds the site on pull requests and deploys it to GitHub Pages when changes are pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+CI validates root and subpath deployments on pull requests and pushes to main. The deployment workflow runs on manual dispatch or version tags, not on pull requests. Enable **Settings → Pages → GitHub Actions** first; private repositories require an eligible GitHub plan. The workflow reads the actual Pages base URL, so it supports both default Pages URLs and a configured custom domain. Configure and verify the intended custom domain in GitHub Pages and the domain provider before pointing DNS. The proposed canonical domain in `hugo.yaml` is `cafecitosoftware.com`; update it if another domain is selected.
 
-## Privacy
+After CI passes, merge the release PR, configure Pages, and tag the merged commit `v0.1.0`. Review deployment status in Actions before announcing the site.
 
-The site does not include analytics, advertising pixels, or tracking cookies.
-The Privacy Policy is linked in the main navigation and footer.
+## Privacy and licensing
+
+No analytics, tracking pixels or external runtime assets. Theme preference is stored locally. The website is governed by the existing proprietary license; the Oreo Flavors project has its own MIT license. The project cover is sourced from its public repository (`assets/social-preview.jpg`) and is used to identify that independent project; see the project page.

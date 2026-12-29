@@ -1,0 +1,28 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+{{ $description := .Description | default site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="{{ if eq .Section "blog" }}{{ if .IsPage }}article{{ else }}website{{ end }}{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta name="twitter:card" content="summary_large_image">
+{{ with .Params.cover | default site.Params.socialImage }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta name="twitter:image" content="{{ . | absURL }}">
+{{ end }}
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="color-scheme" content="light dark">
+{{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ .Permalink }}">{{ end }}
+{{ $css := resources.Get "scss/main.scss" | css.Sass | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ with resources.Get "js/theme-init.js" }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+{{ $org := dict "@type" "Organization" "name" site.Title "url" site.BaseURL "sameAs" (slice "https://github.com/cafecitosoftware" "https://x.com/bertcafecito" "https://bsky.app/profile/bertcafecito.bsky.social") }}
+{{ $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.BaseURL "publisher" $org }}
+{{ if and (eq .Section "blog") .IsPage }}{{ $schema = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "publisher" $org }}{{ end }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>

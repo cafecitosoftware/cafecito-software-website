@@ -1,20 +1,7 @@
-# Hugo build output directory
 /public/
-
-# Hugo generated resources (cache for processed images, assets, etc.)
 /resources/_gen/
-
-# Editor/Build locks
-/.hugo_build.lock
-
-# Build statistics generated via 'hugo --writeStats'
-hugo_stats.json
-
-# Text editor / IDE configuration files (optional but recommended)
-/assets/jsconfig.json
+.hugo_build.lock
 .DS_Store
-
-# Locally built Hugo executables (if you compile from source)
-hugo.exe
-hugo.darwin
-hugo.linux
+.vscode/
+__pycache__/
+/public-subpath/
