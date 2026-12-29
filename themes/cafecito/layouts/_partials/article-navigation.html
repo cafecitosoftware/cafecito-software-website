@@ -1,0 +1,5 @@
+{{ $current := . }}
+{{ $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{ $related := $posts.Related $current | first 3 }}
+{{ with $related }}<section class="related-articles" aria-labelledby="related-heading"><h2 id="related-heading">Related articles</h2>{{ range . }}<article><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></article>{{ end }}</section>{{ end }}
+<nav class="article-neighbors" aria-label="Adjacent articles">{{ range $i, $post := $posts }}{{ if eq $post.RelPermalink $current.RelPermalink }}{{ if gt $i 0 }}{{ with index $posts (sub $i 1) }}<a href="{{ .RelPermalink }}"><span>← Newer article</span><strong>{{ .Title }}</strong></a>{{ end }}{{ end }}{{ if lt (add $i 1) (len $posts) }}{{ with index $posts (add $i 1) }}<a href="{{ .RelPermalink }}"><span>Older article →</span><strong>{{ .Title }}</strong></a>{{ end }}{{ end }}{{ end }}{{ end }}</nav>

@@ -27,7 +27,7 @@ python3 scripts/check_site.py public --prefix /cafecito-software-website/
 - `scripts/check_site.py` — rendered-site checks (including internal links).
 - `.github/workflows/` — build validation and GitHub Pages deployment.
 
-Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. Review drafts before publishing.
+Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. See the [editorial guide](docs/editorial-guide.md) for review, categorization, and publishing. Preview drafts with `hugo server --buildDrafts`; production excludes drafts. Draft files remain visible in this public repository. Project cards use `projectTags` independently from blog taxonomies.
 
 ## Search and discoverability
 

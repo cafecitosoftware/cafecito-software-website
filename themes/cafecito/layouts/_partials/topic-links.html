@@ -1,0 +1,1 @@
+<nav class="topic-nav" aria-label="Browse blog topics"><a href="{{ "blog/" | relURL }}">All articles</a>{{ with site.GetPage "/categories" }}<a href="{{ .RelPermalink }}">Categories</a>{{ end }}{{ with site.GetPage "/tags" }}<a href="{{ .RelPermalink }}">Tags</a>{{ end }}</nav>

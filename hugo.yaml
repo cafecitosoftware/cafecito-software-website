@@ -3,10 +3,32 @@ languageCode: en-us
 title: Cafecito Software
 theme: cafecito
 enableRobotsTXT: true
-disableKinds: [taxonomy, term]
+taxonomies:
+  category: categories
+  tag: tags
+pagination:
+  pagerSize: 3
+  disableAliases: true
+markup:
+  highlight:
+    noClasses: true
+    style: monokai
+    lineNos: false
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+    ordered: false
+related:
+  includeNewer: true
+  threshold: 60
+  indices:
+    - name: categories
+      weight: 100
+    - name: tags
+      weight: 80
 params:
   description: Independent software studio sharing open-source projects, useful applications, and open data. Explore the Oreo Flavors tasting checklist and dataset.
-  version: v0.3.0
+  version: v0.4.0
   socialImage: images/brand/social-card.jpg
 menus:
   main:

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0 — Blog and technical content
+
+- Add native categories and tags, pagination, reading time, optional article covers and table of contents, syntax highlighting, related articles, and adjacent article navigation.
+- Add editorial guidelines, an improved blog archetype, four unpublished technical article drafts, and a public release announcement.
+- Validate archive and pagination metadata and preview drafts separately from the production build.
+- Keep SEO protections, GitHub Pages, no tracking, and Oreo Flavors as the only featured project.
+
 ## v0.3.0 — SEO and discoverability
 
 - Refine search titles, page descriptions, social metadata, internal links and descriptive screenshot filenames.

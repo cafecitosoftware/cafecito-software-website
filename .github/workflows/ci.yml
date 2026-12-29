@@ -25,6 +25,13 @@ jobs:
         run: |
           hugo --minify --panicOnWarning
           python3 scripts/check_site.py public --prefix /cafecito-software-website/
+      - name: Validate unpublished article preview
+        run: |
+          hugo --minify --panicOnWarning --buildDrafts --destination /tmp/cafecito-draft-preview
+          python3 scripts/check_site.py /tmp/cafecito-draft-preview --prefix /cafecito-software-website/ --preview-drafts
+          test -s /tmp/cafecito-draft-preview/blog/exploring-oreo-flavors-with-python/index.html
+          grep -q 'TableOfContents' /tmp/cafecito-draft-preview/blog/exploring-oreo-flavors-with-python/index.html
+          grep -q 'highlight' /tmp/cafecito-draft-preview/blog/exploring-oreo-flavors-with-python/index.html
       - name: Audit homepage on mobile and desktop
         run: |
           mkdir -p /tmp/cafecito-audit
