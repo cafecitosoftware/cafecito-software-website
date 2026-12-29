@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0 — SEO and discoverability
+
+- Refine search titles, page descriptions, social metadata, internal links and descriptive screenshot filenames.
+- Describe the studio, web application, dataset, articles and breadcrumbs with JSON-LD based on published content.
+- Improve blog RSS discovery and verify sitemap, canonical URLs, image references, indexing directives and structured data.
+- Require a perfect homepage SEO score in mobile and desktop CI audits.
+- Keep Google Search Console and Bing Webmaster Tools deferred to issues #9 and #10; no tracking or custom domain.
+
 ## v0.2.0 — Brand identity and project showcase
 
 - Introduce the Moka pot brand mark, profile-style logo, favicon, touch icon, and social sharing artwork.

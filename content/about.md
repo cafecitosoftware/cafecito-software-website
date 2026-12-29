@@ -1,6 +1,7 @@
 ---
 title: About
-description: An independent software studio fueled by coffee and curiosity.
+seoTitle: About Our Independent Software Studio
+description: Learn about Cafecito Software, an independent studio building useful applications, open-source projects, and open data with curiosity and collaboration.
 ---
 Cafecito Software is an independent software studio building useful applications, open-source projects, and open data. Our Moka pot logo is a nod to the coffee that inspires our name and the small, everyday rituals that fuel creative work.
 

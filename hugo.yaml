@@ -5,8 +5,8 @@ theme: cafecito
 enableRobotsTXT: true
 disableKinds: [taxonomy, term]
 params:
-  description: Independent software studio building useful applications, open data, and open-source projects.
-  version: v0.2.0
+  description: Independent software studio sharing open-source projects, useful applications, and open data. Explore the Oreo Flavors tasting checklist and dataset.
+  version: v0.3.0
   socialImage: images/brand/social-card.jpg
 menus:
   main:

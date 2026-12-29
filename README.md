@@ -29,6 +29,14 @@ python3 scripts/check_site.py public --prefix /cafecito-software-website/
 
 Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. Review drafts before publishing.
 
+## Search and discoverability
+
+Set a unique `description` and, when helpful, `seoTitle` in each page's front matter. Keep titles and copy natural; do not add keyword stuffing or fabricated reviews. `cover` and `coverAlt` override the studio social image. The blog RSS feed is advertised on every page.
+
+The site emits a connected Schema.org JSON-LD graph, with blog articles, visible breadcrumbs, and the actual Oreo Flavors software application and downloadable dataset. CI checks the rendered metadata, canonical and sitemap consistency, social image assets, RSS links and expected schema types; Lighthouse audits the homepage. These checks are not a promise of indexing or rich-result eligibility.
+
+The project is hosted at a subpath of `cafecitosoftware.github.io`: crawlers only honor robots.txt at the host root, so our generated project robots.txt does not control the whole host. Google's named-site and favicon displays are also host-level features. The 404 page uses a noindex meta directive. Search Console and Bing verification are deferred (#9 and #10); do not include account-specific verification tokens until approved.
+
 ## Deployment
 
 Live site: [Cafecito Software](https://cafecitosoftware.github.io/cafecito-software-website/).

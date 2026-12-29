@@ -1,0 +1,25 @@
+{{ $p := .page }}
+{{ $home := site.Home.Permalink }}
+{{ $orgID := printf "%s#organization" $home }}
+{{ $siteID := printf "%s#website" $home }}
+{{ $pageID := printf "%s#webpage" $p.Permalink }}
+{{ $org := dict "@type" "Organization" "@id" $orgID "name" site.Title "url" $home "logo" (dict "@type" "ImageObject" "url" ("images/brand/logo-1024.png" | absURL)) "sameAs" (slice "https://github.com/cafecitosoftware") }}
+{{ $website := dict "@type" "WebSite" "@id" $siteID "name" site.Title "url" $home "description" site.Params.description "inLanguage" "en-US" "publisher" (dict "@id" $orgID) }}
+{{ $webpage := dict "@type" "WebPage" "@id" $pageID "name" .title "description" .description "url" $p.Permalink "isPartOf" (dict "@id" $siteID) "inLanguage" "en-US" }}
+{{ $graph := slice $org $website $webpage }}
+{{ if and $p.IsPage (in (slice "blog" "projects") $p.Section) }}
+  {{ $section := $p.CurrentSection }}
+  {{ $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) (dict "@type" "ListItem" "position" 2 "name" $section.Title "item" $section.Permalink) (dict "@type" "ListItem" "position" 3 "name" $p.Title "item" $p.Permalink) }}
+  {{ $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumbs" $p.Permalink) "itemListElement" $crumbs) }}
+{{ end }}
+{{ if and $p.IsPage (eq $p.Section "blog") }}
+  {{ $article := dict "@type" "BlogPosting" "@id" (printf "%s#article" $p.Permalink) "headline" $p.Title "description" .description "url" $p.Permalink "mainEntityOfPage" (dict "@id" $pageID) "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00") "image" (($p.Params.cover | default site.Params.socialImage) | absURL) "author" (dict "@id" $orgID) "publisher" (dict "@id" $orgID) "inLanguage" "en-US" }}
+  {{ $graph = $graph | append $article }}
+{{ end }}
+{{ if and $p.IsPage (eq $p.Section "projects") (eq $p.Title "Oreo Flavors") }}
+  {{ $app := dict "@type" "SoftwareApplication" "@id" (printf "%s#application" $p.Permalink) "name" "Oreo Flavors Tasting Tracker" "description" "Free browser-based Oreo cookie tasting checklist and personal tasting journal." "url" $p.Params.website "applicationCategory" "LifestyleApplication" "operatingSystem" "Web browser" "isAccessibleForFree" true "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD") "publisher" (dict "@id" $orgID) "image" ($p.Params.cover | absURL) "mainEntityOfPage" (dict "@id" $pageID) }}
+  {{ $distributions := slice (dict "@type" "DataDownload" "name" "JSON catalog" "encodingFormat" "application/json" "contentUrl" "https://raw.githubusercontent.com/cafecitosoftware/oreo-flavors/main/data/flavors.json") (dict "@type" "DataDownload" "name" "CSV catalog" "encodingFormat" "text/csv" "contentUrl" "https://raw.githubusercontent.com/cafecitosoftware/oreo-flavors/main/data/flavors.csv") }}
+  {{ $dataset := dict "@type" "Dataset" "@id" (printf "%s#dataset" $p.Permalink) "name" "Oreo Flavors Around the World" "description" "Community-maintained catalog of Oreo cookie varieties, collections, documented release years, markets, availability notes and source references when available." "url" $p.Permalink "sameAs" "https://www.kaggle.com/datasets/bertcafecito/oreo-flavors" "license" "https://github.com/cafecitosoftware/oreo-flavors/blob/main/LICENSE" "isAccessibleForFree" true "publisher" (dict "@id" $orgID) "distribution" $distributions "mainEntityOfPage" (dict "@id" $pageID) }}
+  {{ $graph = $graph | append $app $dataset }}
+{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

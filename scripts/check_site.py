@@ -1,8 +1,9 @@
-"""Validate rendered Hugo pages, required content, and internal assets/links."""
+"""Validate Hugo HTML, internal links, metadata, structured data, sitemap and RSS."""
 import argparse
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
 class Page(HTMLParser):
@@ -12,6 +13,12 @@ class Page(HTMLParser):
         self.ids = set()
         self.headings = 0
         self.has_title = False
+        self.title = ""
+        self._in_title = False
+        self.meta = {}
+        self.canonical = ""
+        self.rss = ""
+        self.breadcrumbs = False
         self.missing_alt = False
         self.has_icon = False
         self.has_canonical = False
@@ -29,10 +36,20 @@ class Page(HTMLParser):
             self.headings += 1
         if tag == "title":
             self.has_title = True
+            self._in_title = True
         if attrs.get("id"):
             self.ids.add(attrs["id"])
         if tag == "link" and attrs.get("rel") == "canonical":
             self.has_canonical = bool(attrs.get("href"))
+            self.canonical = attrs.get("href", "")
+        if tag == "link" and attrs.get("type") == "application/rss+xml":
+            self.rss = attrs.get("href", "")
+        if tag == "meta":
+            key = attrs.get("name") or attrs.get("property")
+            if key:
+                self.meta[key] = attrs.get("content", "")
+        if tag == "nav" and attrs.get("aria-label") == "Breadcrumb":
+            self.breadcrumbs = True
         if tag == "meta" and attrs.get("name") == "description":
             self.has_description = bool(attrs.get("content"))
         for key in ("href", "src"):
@@ -42,13 +59,119 @@ class Page(HTMLParser):
             self._json = ""
 
     def handle_data(self, data):
+        if self._in_title:
+            self.title += data
         if self._json is not None:
             self._json += data
 
     def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
         if tag == "script" and self._json is not None:
             self.json_ld.append(json.loads(self._json))
             self._json = None
+
+def validate_seo(root, prefix, pages, errors):
+    """Check indexability, crawl metadata and project-specific schema from built output."""
+    base = "https://cafecitosoftware.github.io" + prefix
+    expected = set()
+    titles, descriptions = set(), set()
+    rss_url = base + "blog/index.xml"
+    blog_urls = set()
+    for path, page in pages.items():
+        rel = path.relative_to(root).as_posix()
+        is_404 = rel == "404.html"
+        is_blog_post = rel.startswith("blog/") and rel != "blog/index.html"
+        is_project = rel == "projects/oreo-flavors/index.html"
+        public_url = base + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
+        if not is_404:
+            expected.add(public_url)
+            if page.canonical != public_url:
+                errors.append(f"{rel}: canonical {page.canonical!r} != {public_url!r}")
+            if "noindex" in page.meta.get("robots", "").lower():
+                errors.append(f"{rel}: indexable page has noindex")
+        elif "noindex" not in page.meta.get("robots", "").lower():
+            errors.append(f"{rel}: 404 must have noindex")
+        if is_blog_post:
+            blog_urls.add(public_url)
+        title = page.title.strip()
+        desc = page.meta.get("description", "").strip()
+        if not title or not desc:
+            errors.append(f"{rel}: empty search metadata")
+        if not is_404:
+            if title.casefold() in titles or desc.casefold() in descriptions:
+                errors.append(f"{rel}: duplicate title or description")
+            titles.add(title.casefold())
+            descriptions.add(desc.casefold())
+        values = {
+            "og:title": title, "twitter:title": title,
+            "og:description": desc, "twitter:description": desc,
+            "og:url": page.canonical, "og:site_name": "Cafecito Software",
+            "og:locale": "en_US", "twitter:card": "summary_large_image",
+            "og:type": "article" if is_blog_post else "website",
+        }
+        for key, value in values.items():
+            if page.meta.get(key) != value:
+                errors.append(f"{rel}: invalid or missing {key}")
+        image = page.meta.get("og:image", "")
+        alt = page.meta.get("og:image:alt", "")
+        if not image.startswith(base) or not (root / image[len(base):]).is_file():
+            errors.append(f"{rel}: missing or non-local social image")
+        if page.meta.get("twitter:image") != image or not alt or page.meta.get("twitter:image:alt") != alt:
+            errors.append(f"{rel}: inconsistent social image metadata")
+        if page.rss != rss_url:
+            errors.append(f"{rel}: missing blog RSS discovery")
+        if len(page.json_ld) != 1 or page.json_ld[0].get("@context") != "https://schema.org":
+            errors.append(f"{rel}: expected one schema.org graph")
+            continue
+        graph = page.json_ld[0].get("@graph", [])
+        if not isinstance(graph, list) or any(not isinstance(n, dict) for n in graph):
+            errors.append(f"{rel}: invalid JSON-LD graph")
+            continue
+        nodes = {n.get("@type"): n for n in graph}
+        ids = {n.get("@id") for n in graph}
+        if None in ids or len(ids) != len(graph):
+            errors.append(f"{rel}: missing or duplicate schema identifiers")
+        required_types = {"Organization", "WebSite", "WebPage"}
+        if is_blog_post:
+            required_types |= {"BlogPosting", "BreadcrumbList"}
+            article = nodes.get("BlogPosting", {})
+            if not all(article.get(k) for k in ("headline", "datePublished", "dateModified", "image", "author", "publisher")):
+                errors.append(f"{rel}: incomplete article schema")
+        if is_project:
+            required_types |= {"SoftwareApplication", "Dataset", "BreadcrumbList"}
+            app = nodes.get("SoftwareApplication", {})
+            dataset = nodes.get("Dataset", {})
+            if app.get("url") != "https://cafecitosoftware.github.io/oreo-flavors/" or app.get("offers", {}).get("price") != "0":
+                errors.append(f"{rel}: inaccurate application URL or price")
+            dist = dataset.get("distribution", [])
+            if {d.get("encodingFormat") for d in dist} != {"application/json", "text/csv"} or not all(dataset.get(k) for k in ("name", "description", "license", "sameAs")):
+                errors.append(f"{rel}: incomplete dataset schema")
+            if any(k in app for k in ("aggregateRating", "review")):
+                errors.append(f"{rel}: unsupported application ratings")
+        if not required_types <= nodes.keys():
+            errors.append(f"{rel}: missing schema types {sorted(required_types - nodes.keys())}")
+        if "BreadcrumbList" in required_types:
+            items = nodes.get("BreadcrumbList", {}).get("itemListElement", [])
+            if not page.breadcrumbs or [i.get("position") for i in items] != [1, 2, 3] or not items or items[-1].get("item") != public_url:
+                errors.append(f"{rel}: invalid or invisible breadcrumbs")
+        if nodes.get("WebPage", {}).get("url") != page.canonical:
+            errors.append(f"{rel}: WebPage schema URL mismatch")
+
+    try:
+        sitemap = ET.parse(root / "sitemap.xml")
+        urls = [e.text for e in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        if set(urls) != expected or len(urls) != len(set(urls)):
+            errors.append(f"Sitemap mismatch: missing {sorted(expected - set(urls))}, unexpected {sorted(set(urls) - expected)}")
+        robots = (root / "robots.txt").read_text(encoding="utf-8")
+        if f"Sitemap: {base}sitemap.xml" not in robots or "Disallow: /" in robots:
+            errors.append("robots.txt must declare the canonical sitemap and allow crawling")
+        feed = ET.parse(root / "blog/index.xml")
+        feed_urls = {e.text for e in feed.findall("./channel/item/link")}
+        if feed_urls != blog_urls:
+            errors.append("Blog RSS item URLs do not match published blog articles")
+    except (ET.ParseError, OSError, ValueError) as exc:
+        errors.append(f"Could not validate sitemap, robots or RSS: {exc}")
 
 def main():
     parser = argparse.ArgumentParser()
@@ -64,10 +187,12 @@ def main():
         "ai-usage/index.html", "404.html", "sitemap.xml", "robots.txt",
         "blog/index.xml", "images/social-preview.jpg",
         "blog/brand-identity-and-website-polish/index.html",
+        "blog/seo-and-discoverability/index.html",
         "favicon.svg", "favicon.ico", "apple-touch-icon.png",
         "images/brand/moka-pot.svg", "images/brand/logo-1024.png",
         "images/brand/social-card.jpg", "images/brand/social-card.svg",
-        "images/projects/oreo-flavors/tracker.jpg", "images/projects/oreo-flavors/catalog.jpg",
+        "images/projects/oreo-flavors/oreo-flavors-tasting-progress.jpg",
+        "images/projects/oreo-flavors/oreo-flavors-catalog-filters.jpg",
     ]
     errors = [f"Missing {path}" for path in required if not (root / path).is_file()]
     pages = {}
@@ -116,9 +241,10 @@ def main():
     project_pages = sorted(p.relative_to(project_root).as_posix() for p in project_root.rglob("index.html") if p.parent != project_root)
     if project_pages != ["oreo-flavors/index.html"]:
         errors.append(f"Unexpected project pages: {project_pages}")
+    validate_seo(root, prefix, pages, errors)
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Validated {len(pages)} HTML pages and internal links (base path {prefix}).")
+    print(f"Validated {len(pages)} HTML pages, internal links, SEO metadata, schema, sitemap and RSS (base path {prefix}).")
 
 if __name__ == "__main__":
     main()
