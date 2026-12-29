@@ -1,32 +1,11 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/debian
 {
-	"name": "Cafecito Software - Hugo",
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/base:trixie",
-	
-	// Features to add to the dev container. More info: https://containers.dev/features.
-	"features": {
-		"ghcr.io/devcontainers/features/hugo:1": {}
-	},
-
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	"forwardPorts": [1313],
-
-	// Use 'portsAttributes' to configure properties of forwarded ports. More info: https://aka.ms/vscode-remote/containers/forwarding
-	"portsAttributes": {
-		"1313": {
-			"label": "Hugo development server",
-			"onAutoForward": "openBrowser"
-		}
-	},
-
-	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "hugo version"
-
-	// Configure tool-specific properties.
-	// "customizations": {},
-
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
+  "name": "Cafecito Software — Hugo",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/hugo:1": {"version": "0.147.9", "extended": true},
+    "ghcr.io/devcontainers/features/python:1": {"version": "3.12"}
+  },
+  "forwardPorts": [1313],
+  "portsAttributes": {"1313": {"label": "Hugo development server", "onAutoForward": "openBrowser"}},
+  "postCreateCommand": "hugo version"
 }

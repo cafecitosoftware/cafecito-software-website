@@ -1,0 +1,27 @@
+name: Hugo CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Hugo Extended
+        run: |
+          curl --fail --silent --show-error --location https://github.com/gohugoio/hugo/releases/download/v0.147.9/hugo_extended_0.147.9_linux-amd64.tar.gz -o /tmp/hugo.tar.gz
+          tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
+          sudo install /tmp/hugo /usr/local/bin/hugo
+          hugo version
+      - name: Build and validate root deployment
+        run: |
+          hugo --minify --panicOnWarning
+          python3 scripts/check_site.py public
+      - name: Validate GitHub Pages subpath
+        run: |
+          hugo --minify --panicOnWarning --baseURL https://cafecitosoftware.github.io/cafecito-software-website/ --destination public-subpath
+          python3 scripts/check_site.py public-subpath --prefix /cafecito-software-website/

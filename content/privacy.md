@@ -1,22 +1,22 @@
-+++
-title = 'Privacy Policy'
-description = 'Learn how Cafecito Software handles information on this website.'
-date = 2026-11-06
-draft = false
-+++
+---
+title: Privacy Policy
+description: How Cafecito Software handles information on this website.
+date: 2026-12-29
+---
+Cafecito Software does not use analytics, advertising pixels, tracking cookies, or visitor profiling on this website.
 
-I do not track visitors on this website. Cafecito Software does not use analytics, advertising pixels, tracking cookies, or other tools to follow your activity or build visitor profiles.
+## Hosting
 
-## Information needed to serve the website
+The hosting provider may process basic technical information (such as IP address, browser, requested page and visit time) to deliver and secure the site under its own privacy practices.
 
-The website hosting provider may process basic technical information, such as your IP address, browser, requested page, and the time of your visit, to deliver and secure the website. The provider may keep server logs under its own privacy and retention practices. Cafecito Software does not use those logs to track visitors.
+## Local preferences
 
-This website has no contact form and does not require an account.
+Your selected light or dark theme may be saved in your browser's local storage. This setting is not transmitted by the website. You can clear it via your browser's site-data settings.
 
-## Cookies and analytics
+## External sites
 
-This website does not set tracking cookies or use analytics. Your browser or hosting provider may use technologies that are strictly necessary to deliver or secure the site.
+Links to external projects and social platforms are governed by their own privacy policies. This website has no account system or contact form.
 
-## Changes to this policy
+## Changes
 
-If these practices change, I will update this page. Please check back for the latest version.
+This policy will be updated if the website's practices change.
