@@ -29,10 +29,15 @@ jobs:
           tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
           sudo install /tmp/hugo /usr/local/bin/hugo
           hugo version
+      - name: Fetch public project statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_github_stats.py
       - name: Build and validate GitHub Pages site
         run: |
           hugo --minify --panicOnWarning
-          python3 scripts/check_site.py public --prefix /cafecito-software-website/
+          npx --yes pagefind@1.6.0 --site public
+          python3 scripts/check_site.py public --prefix /cafecito-software-website/ --search-index
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
         id: pages

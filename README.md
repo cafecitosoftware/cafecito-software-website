@@ -4,7 +4,7 @@ The official website of Cafecito Software, an independent software studio. The w
 
 ## Development
 
-Requirements: Hugo Extended **0.147.9**, Python 3 (for validation), and Git. Alternatively open the repository in VS Code with the Dev Containers extension.
+Requirements: Hugo Extended **0.147.9**, Python 3, Node.js/npm (Pagefind search index), and Git. Alternatively open the repository in VS Code with the Dev Containers extension.
 
 ```sh
 hugo server --bind 0.0.0.0
@@ -13,8 +13,10 @@ hugo server --bind 0.0.0.0
 Open http://localhost:1313.
 
 ```sh
+python3 scripts/fetch_github_stats.py  # optional, public build-time GitHub counts
 hugo --minify --panicOnWarning
-python3 scripts/check_site.py public --prefix /cafecito-software-website/
+npx --yes pagefind@1.6.0 --site public
+python3 scripts/check_site.py public --prefix /cafecito-software-website/ --search-index
 ```
 
 ## Structure
@@ -28,6 +30,10 @@ python3 scripts/check_site.py public --prefix /cafecito-software-website/
 - `.github/workflows/` — build validation and GitHub Pages deployment.
 
 Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. See the [editorial guide](docs/editorial-guide.md) for review, categorization, and publishing. Preview drafts and scheduled articles with `hugo server --buildDrafts --buildFuture`; production excludes both drafts and future-dated articles. Draft files remain visible in this public repository. Project cards use `projectTags` independently from blog taxonomies.
+
+## Site search and community
+
+Pagefind 1.6.0 indexes only published project and blog detail pages from the normal production build. Draft previews are never indexed or deployed. Search works in the browser using locally hosted assets; visiting the search page sends no query to a third-party service. Use a static server with the configured project URL prefix to preview search after indexing (Hugo server alone does not create the search bundle). Sharing buttons are outbound links only. GitHub metrics are fetched at build time; missing metrics are omitted, not estimated.
 
 ## Search and discoverability
 

@@ -1,0 +1,10 @@
+{{ with site.Data.github_stats }}
+{{ if and (isset . "stars") (isset . "forks") }}
+<ul class="project-stats" aria-label="GitHub project statistics" data-pagefind-ignore>
+  <li><strong>{{ .stars }}</strong> {{ if eq (int .stars) 1 }}star{{ else }}stars{{ end }}</li>
+  <li><strong>{{ .forks }}</strong> {{ if eq (int .forks) 1 }}fork{{ else }}forks{{ end }}</li>
+  {{ if isset . "contributors" }}<li><strong>{{ .contributors }}</strong> {{ if eq (int .contributors) 1 }}contributor{{ else }}contributors{{ end }}</li>{{ end }}
+</ul>
+<p class="stats-note" data-pagefind-ignore>GitHub snapshot · {{ .as_of }}</p>
+{{ end }}
+{{ end }}

@@ -4,7 +4,7 @@
     <div class="footer-links">
       {{ range site.Data.social }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
       <a href="{{ "privacy/" | relURL }}">Privacy</a><a href="{{ "ai-usage/" | relURL }}">AI Usage</a>
-      {{ with site.GetPage "/blog" }}{{ with .OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}{{ end }}
+      {{ with site.GetPage "/blog" }}{{ with .OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">Blog RSS</a>{{ end }}{{ end }}
     </div>
   </div>
   <div class="wrap footer-bottom"><small>© {{ now.Year }} Cafecito Software</small><small>{{ site.Params.version }}</small></div>
