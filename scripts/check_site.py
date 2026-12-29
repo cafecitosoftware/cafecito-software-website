@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -181,7 +182,12 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--prefix", default="/")
     parser.add_argument("--preview-drafts", action="store_true", help="Validate a separate build that includes drafts.")
+    parser.add_argument("--preview-future", action="store_true", help="Validate a separate build that includes future publication dates.")
+    parser.add_argument("--as-of", type=datetime.fromisoformat, help="Use the same ISO-8601 clock as a simulated Hugo build.")
     args = parser.parse_args()
+    now = args.as_of or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
     root = args.root.resolve()
     prefix = "/" + args.prefix.strip("/") + "/" if args.prefix.strip("/") else "/"
     required = [
@@ -202,15 +208,27 @@ def main():
         "images/projects/oreo-flavors/oreo-flavors-catalog-filters.jpg",
     ]
     errors = [f"Missing {path}" for path in required if not (root / path).is_file()]
-    drafts = []
     for source in Path("content/blog").glob("*.md"):
+        if source.name == "_index.md":
+            continue
         front = source.read_text(encoding="utf-8").split("---", 2)
-        if len(front) > 2 and re.search(r"(?m)^draft:\s*true\s*$", front[1]):
-            drafts.append(f"blog/{source.stem}/index.html")
-    for draft in drafts:
-        exists = (root / draft).is_file()
-        if exists != args.preview_drafts:
-            errors.append(f"{draft}: draft publication state incorrect")
+        if len(front) <= 2:
+            continue
+        draft = bool(re.search(r"(?mi)^draft:\s*true\s*$", front[1]))
+        # Hugo defaults publishDate to date when no explicit publishDate is present.
+        match = re.search(r"(?mi)^publishDate:[ \t]*(.+)$", front[1])
+        if match is None:
+            match = re.search(r"(?mi)^date:[ \t]*(.+)$", front[1])
+        future = False
+        if match:
+            published_at = datetime.fromisoformat(match.group(1).strip().strip("\"'"))
+            if published_at.tzinfo is None:
+                published_at = published_at.replace(tzinfo=timezone.utc)
+            future = published_at > now
+        expected = (not draft or args.preview_drafts) and (not future or args.preview_future)
+        article = f"blog/{source.stem}/index.html"
+        if (root / article).is_file() != expected:
+            errors.append(f"{article}: publication state incorrect (draft={draft}, future={future}, expected={expected})")
     pages = {}
     for path in root.rglob("*.html"):
         page = Page()

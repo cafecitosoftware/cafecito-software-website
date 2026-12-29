@@ -1,8 +1,9 @@
 ---
 title: "Building a Software Studio Website with Hugo"
 description: "See how Cafecito Software uses Hugo, Markdown, a local theme, and GitHub Pages to maintain a lightweight project website."
-date: 2026-12-29
-draft: true
+date: 2027-01-13T09:00:00-05:00
+publishDate: 2027-01-13T09:00:00-05:00
+draft: false
 categories: [Software Engineering]
 tags: [Hugo, GitHub Pages, Static Sites]
 toc: true
@@ -21,10 +22,10 @@ The website keeps project pages and blog posts in `content/`. The theme owns tem
 The repository specifies Hugo Extended 0.147.9 and Python 3 for validation. From the repository root:
 
 ```sh
-hugo server --buildDrafts
+hugo server --buildDrafts --buildFuture
 ```
 
-This starts a local preview including drafts. A production build omits drafts:
+This starts a local preview including drafts and future-dated articles. A production build omits both until they are eligible for publication:
 
 ```sh
 hugo --minify --panicOnWarning

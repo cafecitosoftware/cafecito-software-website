@@ -1,8 +1,9 @@
 ---
 title: "Exploring the World of Oreo Flavors with Python"
 description: "Analyze the community-maintained Oreo Flavors catalog with Python and interpret category counts and missing release years."
-date: 2026-12-29
-draft: true
+date: 2027-01-06T09:00:00-05:00
+publishDate: 2027-01-06T09:00:00-05:00
+draft: false
 categories: [Data Engineering]
 tags: [Python, Open Data, Oreo Flavors]
 toc: true

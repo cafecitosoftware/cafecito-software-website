@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Weekly editorial publishing; avoid the busiest minute at the top of the hour.
+    - cron: '7 9 * * 3'
+      timezone: America/New_York
 permissions:
   contents: read
 concurrency:
