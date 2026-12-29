@@ -1,6 +1,7 @@
 """Validate Hugo HTML, internal links, metadata, structured data, sitemap and RSS."""
 import argparse
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -81,11 +82,13 @@ def validate_seo(root, prefix, pages, errors):
     for path, page in pages.items():
         rel = path.relative_to(root).as_posix()
         is_404 = rel == "404.html"
-        is_blog_post = rel.startswith("blog/") and rel != "blog/index.html"
+        is_pager = bool(re.search(r"/page/\d+/index\.html$", rel))
+        is_blog_post = rel.startswith("blog/") and rel.count("/") == 2 and not is_pager
         is_project = rel == "projects/oreo-flavors/index.html"
         public_url = base + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
         if not is_404:
-            expected.add(public_url)
+            if not is_pager:
+                expected.add(public_url)
             if page.canonical != public_url:
                 errors.append(f"{rel}: canonical {page.canonical!r} != {public_url!r}")
             if "noindex" in page.meta.get("robots", "").lower():
@@ -177,6 +180,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--prefix", default="/")
+    parser.add_argument("--preview-drafts", action="store_true", help="Validate a separate build that includes drafts.")
     args = parser.parse_args()
     root = args.root.resolve()
     prefix = "/" + args.prefix.strip("/") + "/" if args.prefix.strip("/") else "/"
@@ -188,6 +192,9 @@ def main():
         "blog/index.xml", "images/social-preview.jpg",
         "blog/brand-identity-and-website-polish/index.html",
         "blog/seo-and-discoverability/index.html",
+        "blog/blog-and-technical-content/index.html",
+        "blog/page/2/index.html", "categories/index.html", "tags/index.html",
+        "categories/announcements/index.html", "categories/announcements/page/2/index.html",
         "favicon.svg", "favicon.ico", "apple-touch-icon.png",
         "images/brand/moka-pot.svg", "images/brand/logo-1024.png",
         "images/brand/social-card.jpg", "images/brand/social-card.svg",
@@ -195,6 +202,15 @@ def main():
         "images/projects/oreo-flavors/oreo-flavors-catalog-filters.jpg",
     ]
     errors = [f"Missing {path}" for path in required if not (root / path).is_file()]
+    drafts = []
+    for source in Path("content/blog").glob("*.md"):
+        front = source.read_text(encoding="utf-8").split("---", 2)
+        if len(front) > 2 and re.search(r"(?m)^draft:\s*true\s*$", front[1]):
+            drafts.append(f"blog/{source.stem}/index.html")
+    for draft in drafts:
+        exists = (root / draft).is_file()
+        if exists != args.preview_drafts:
+            errors.append(f"{draft}: draft publication state incorrect")
     pages = {}
     for path in root.rglob("*.html"):
         page = Page()

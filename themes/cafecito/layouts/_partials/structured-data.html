@@ -2,10 +2,10 @@
 {{ $home := site.Home.Permalink }}
 {{ $orgID := printf "%s#organization" $home }}
 {{ $siteID := printf "%s#website" $home }}
-{{ $pageID := printf "%s#webpage" $p.Permalink }}
+{{ $pageID := printf "%s#webpage" .canonical }}
 {{ $org := dict "@type" "Organization" "@id" $orgID "name" site.Title "url" $home "logo" (dict "@type" "ImageObject" "url" ("images/brand/logo-1024.png" | absURL)) "sameAs" (slice "https://github.com/cafecitosoftware") }}
 {{ $website := dict "@type" "WebSite" "@id" $siteID "name" site.Title "url" $home "description" site.Params.description "inLanguage" "en-US" "publisher" (dict "@id" $orgID) }}
-{{ $webpage := dict "@type" "WebPage" "@id" $pageID "name" .title "description" .description "url" $p.Permalink "isPartOf" (dict "@id" $siteID) "inLanguage" "en-US" }}
+{{ $webpage := dict "@type" "WebPage" "@id" $pageID "name" .title "description" .description "url" .canonical "isPartOf" (dict "@id" $siteID) "inLanguage" "en-US" }}
 {{ $graph := slice $org $website $webpage }}
 {{ if and $p.IsPage (in (slice "blog" "projects") $p.Section) }}
   {{ $section := $p.CurrentSection }}

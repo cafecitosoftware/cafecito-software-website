@@ -2,6 +2,8 @@
 title: Introducing Cafecito Software
 description: A home for independent projects, open data, and curiosity-driven software.
 date: 2026-12-29
+categories: [Announcements]
+tags: [Cafecito Software, Open Source]
 ---
 Cafecito Software is an independent software studio built around a simple idea: software should be useful, thoughtful, and enjoyable to build.
 

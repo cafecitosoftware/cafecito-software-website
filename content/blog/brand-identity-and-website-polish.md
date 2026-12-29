@@ -2,6 +2,8 @@
 title: A fresh brew for Cafecito Software
 description: Version 0.2.0 introduces a Moka pot identity and a closer look at Oreo Flavors.
 date: 2026-12-29T16:00:00-05:00
+categories: [Announcements]
+tags: [Cafecito Software, Website, Branding]
 ---
 The Cafecito Software website has a new look for version 0.2.0. Our Moka pot mark brings together coffee and code, with a warm espresso, cream, and caramel palette.
 

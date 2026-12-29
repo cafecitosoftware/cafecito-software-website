@@ -1,0 +1,3 @@
+{{ $pager := .Paginate .RegularPages.ByDate.Reverse }}
+<div class="blog-list">{{ range $pager.Pages }}{{ partial "post-row.html" (dict "page" . "heading" "h2") }}{{ else }}<p>No articles in this topic yet.</p>{{ end }}</div>
+{{ if gt $pager.TotalPages 1 }}<nav class="pagination" aria-label="Article pages">{{ if $pager.HasPrev }}<a class="button secondary" href="{{ $pager.Prev.URL }}">← Newer articles</a>{{ end }}<span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>{{ if $pager.HasNext }}<a class="button secondary" href="{{ $pager.Next.URL }}">Older articles →</a>{{ end }}</nav>{{ end }}

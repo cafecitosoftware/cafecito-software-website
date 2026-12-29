@@ -4,14 +4,18 @@
 {{ if eq .Kind "404" }}{{ $title = "Page not found | Cafecito Software" }}{{ end }}
 {{ $description := .Description | default site.Params.description }}
 {{ if eq .Kind "404" }}{{ $description = "The requested Cafecito Software page could not be found. Return home to explore our projects and updates." }}{{ end }}
+{{ if eq .Kind "taxonomy" }}{{ $description = printf "Browse the Cafecito Software blog by %s and discover related engineering notes and announcements." .Data.Singular }}{{ end }}
+{{ if eq .Kind "term" }}{{ $title = printf "%s (%s) | %s" .Title .Data.Singular site.Title }}{{ $description = printf "Explore Cafecito Software blog articles in the %s %s, including project news and technical notes." .Title .Data.Singular }}{{ end }}
+{{ $canonical := .Permalink }}
+{{ if or (and (eq .Kind "section") (eq .Section "blog")) (eq .Kind "term") }}{{ $pager := .Paginate .RegularPages.ByDate.Reverse }}{{ if gt $pager.PageNumber 1 }}{{ $canonical = $pager.URL | absURL }}{{ $title = printf "%s – Page %d" $title $pager.PageNumber }}{{ $description = printf "%s Page %d." $description $pager.PageNumber }}{{ end }}{{ end }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $canonical }}">
 {{ if eq .Kind "404" }}<meta name="robots" content="noindex, follow">{{ end }}
 <meta property="og:type" content="{{ if eq .Section "blog" }}{{ if .IsPage }}article{{ else }}website{{ end }}{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $canonical }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="en_US">
 {{ if and (eq .Section "blog") .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"><meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
@@ -32,4 +36,4 @@
 {{ $css := resources.Get "scss/main.scss" | css.Sass | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ with resources.Get "js/theme-init.js" }}<script src="{{ .RelPermalink }}"></script>{{ end }}
-{{ partial "structured-data.html" (dict "page" . "title" $title "description" $description) }}
+{{ partial "structured-data.html" (dict "page" . "title" $title "description" $description "canonical" $canonical) }}

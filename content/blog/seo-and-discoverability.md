@@ -3,6 +3,8 @@ title: Making Cafecito Software easier to discover
 seoTitle: SEO & Discoverability Update (v0.3.0)
 description: Cafecito Software v0.3.0 improves search metadata, structured data, feed discovery, and the Oreo Flavors checklist and dataset showcase.
 date: 2026-12-29T16:27:00-05:00
+categories: [Announcements]
+tags: [Cafecito Software, Website, SEO]
 ---
 Version 0.3.0 focuses on making our website and open-source projects easier to discover and share.
 

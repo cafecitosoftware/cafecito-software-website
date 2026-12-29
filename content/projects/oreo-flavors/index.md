@@ -8,7 +8,7 @@ cover: images/social-preview.jpg
 coverAlt: Illustrated Oreo Flavor Tasting project cover with playful sandwich cookie characters
 website: https://cafecitosoftware.github.io/oreo-flavors/
 repository: https://github.com/cafecitosoftware/oreo-flavors
-tags: [Open source, Open data, Community]
+projectTags: [Open source, Open data, Community]
 screenshots:
   - src: images/projects/oreo-flavors/oreo-flavors-tasting-progress.jpg
     alt: Oreo Flavors tasting tracker dashboard showing progress, search, and catalog filters.
