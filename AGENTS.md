@@ -2,10 +2,10 @@
 
 - This repository is the official Hugo website for Cafecito Software.
 - Use Hugo Extended 0.147.9, the local `cafecito` theme, Markdown content, SCSS, and small dependency-free JavaScript.
-- Oreo Flavors is the only published project for v0.1.0. Do not add fictional projects, placeholders, or the Bayonne Community Portal without approval.
+- Oreo Flavors is the only published project. Do not add fictional projects, placeholders, or the Bayonne Community Portal without approval.
 - Use page-relative URLs via Hugo helpers; verify the default GitHub Pages project subpath. Do not configure a custom domain or add a CNAME file until explicitly requested.
 - Preserve accessible semantic markup, keyboard navigation, responsive design, and reduced-motion support.
-- Do not add analytics, third-party scripts, cookies, tracking pixels, or personal contact information without explicit approval.
+- Do not add analytics, third-party scripts, cookies, tracking pixels, or personal contact information or personal/professional profile links without explicit approval.
 - Verify project claims against their source repositories. Keep image credits and license notices.
 - Run `hugo --minify --panicOnWarning` and `python3 scripts/check_site.py public --prefix /cafecito-software-website/` before opening PRs. Update CHANGELOG for meaningful changes.
 - Keep CI (`ci.yml`) and Pages deployment (`deploy.yml`) separate. CI runs on PRs targeting main; deployment runs only from main and independently builds and validates before uploading. Keep Hugo versions and validation commands identical in both workflows.

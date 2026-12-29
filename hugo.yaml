@@ -6,8 +6,8 @@ enableRobotsTXT: true
 disableKinds: [taxonomy, term]
 params:
   description: Independent software studio building useful applications, open data, and open-source projects.
-  version: v0.1.0
-  socialImage: images/social-preview.jpg
+  version: v0.2.0
+  socialImage: images/brand/social-card.jpg
 menus:
   main:
     - name: Home

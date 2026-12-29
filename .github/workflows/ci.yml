@@ -25,3 +25,28 @@ jobs:
         run: |
           hugo --minify --panicOnWarning
           python3 scripts/check_site.py public --prefix /cafecito-software-website/
+      - name: Audit homepage on mobile and desktop
+        run: |
+          mkdir -p /tmp/cafecito-audit
+          ln -s "$PWD/public" /tmp/cafecito-audit/cafecito-software-website
+          python3 -m http.server 8131 --bind 127.0.0.1 --directory /tmp/cafecito-audit &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          url=http://127.0.0.1:8131/cafecito-software-website/
+          curl --fail --silent --retry 8 --retry-connrefused "$url" >/dev/null
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          for mode in mobile desktop; do
+            flags=()
+            if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+            npx --yes lighthouse@12.8.2 "$url" "${flags[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/lighthouse-$mode.json" --chrome-flags="--headless --no-sandbox" --quiet
+          done
+          python3 - <<'PY'
+          import json
+          for mode in ("mobile", "desktop"):
+              with open(f"/tmp/lighthouse-{mode}.json") as file:
+                  report = json.load(file)
+              scores = {name: round(value["score"] * 100) for name, value in report["categories"].items()}
+              print(f"{mode}: {scores}")
+              if scores["accessibility"] < 90:
+                  raise SystemExit(f"{mode}: accessibility score below 90")
+          PY

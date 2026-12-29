@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div><a href="{{ "" | relURL }}" class="brand"><span class="brand-mark" aria-hidden="true">C.</span><span>Cafecito<span class="brand-sub">Software</span></span></a><p>Fueled by coffee. Driven by curiosity.</p></div>
+    <div><a href="{{ "" | relURL }}" class="brand"><img class="brand-mark" src="{{ "images/brand/moka-pot.svg" | relURL }}" width="48" height="48" alt=""><span>Cafecito<span class="brand-sub">Software</span></span></a><p>Fueled by coffee. Driven by curiosity.</p></div>
     <div class="footer-links">
       {{ range site.Data.social }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
       <a href="{{ "privacy/" | relURL }}">Privacy</a><a href="{{ "ai-usage/" | relURL }}">AI Usage</a>
