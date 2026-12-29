@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Schedule four approved blog articles for the Wednesdays of January 2027 using Hugo publication timestamps and the existing Pages deployment workflow.
+- Validate future-dated posts separately from the production output; keep the usual PR and deployment protections.
+
 ## v0.4.0 — Blog and technical content
 
 - Add native categories and tags, pagination, reading time, optional article covers and table of contents, syntax highlighting, related articles, and adjacent article navigation.

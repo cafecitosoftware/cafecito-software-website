@@ -27,7 +27,7 @@ python3 scripts/check_site.py public --prefix /cafecito-software-website/
 - `scripts/check_site.py` — rendered-site checks (including internal links).
 - `.github/workflows/` — build validation and GitHub Pages deployment.
 
-Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. See the [editorial guide](docs/editorial-guide.md) for review, categorization, and publishing. Preview drafts with `hugo server --buildDrafts`; production excludes drafts. Draft files remain visible in this public repository. Project cards use `projectTags` independently from blog taxonomies.
+Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. See the [editorial guide](docs/editorial-guide.md) for review, categorization, and publishing. Preview drafts and scheduled articles with `hugo server --buildDrafts --buildFuture`; production excludes both drafts and future-dated articles. Draft files remain visible in this public repository. Project cards use `projectTags` independently from blog taxonomies.
 
 ## Search and discoverability
 
@@ -44,7 +44,7 @@ Live site: [Cafecito Software](https://cafecitosoftware.github.io/cafecito-softw
 Two workflows have distinct responsibilities:
 
 - **Hugo CI** (`ci.yml`): builds and validates pull requests targeting `main`. It also audits the homepage in Lighthouse mobile and desktop modes, can run manually, and has no Pages deployment permissions.
-- **Deploy Hugo to GitHub Pages** (`deploy.yml`): builds, validates, and publishes pushes to `main`, including merged pull requests. Manual runs deploy only from `main`. The build must pass before deployment runs.
+- **Deploy Hugo to GitHub Pages** (`deploy.yml`): builds, validates, and publishes pushes to `main`, including merged pull requests. Scheduled runs rebuild every Wednesday at approximately 9:07 AM Eastern to publish eligible articles. Manual runs deploy only from `main`. The build must pass before deployment runs.
 
 Keep the Hugo version and validation command consistent across both workflows. Configure the `validate` status check from Hugo CI as a required check in the main branch ruleset if it is not already required.
 

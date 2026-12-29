@@ -1,8 +1,9 @@
 ---
 title: "Building a Community-Maintained Open Dataset"
 description: "Explore how the Oreo Flavors project uses stable records, source attribution and reproducible exports for community-maintained data."
-date: 2026-12-29
-draft: true
+date: 2027-01-27T09:00:00-05:00
+publishDate: 2027-01-27T09:00:00-05:00
+draft: false
 categories: [Open Source]
 tags: [Open Data, Oreo Flavors, Data Quality]
 toc: true

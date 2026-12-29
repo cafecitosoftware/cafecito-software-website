@@ -1,8 +1,9 @@
 ---
 title: "Separating CI and Deployment with GitHub Actions"
 description: "Learn how Cafecito Software keeps PR validation separate from GitHub Pages publication using two workflows."
-date: 2026-12-29
-draft: true
+date: 2027-01-20T09:00:00-05:00
+publishDate: 2027-01-20T09:00:00-05:00
+draft: false
 categories: [Software Engineering]
 tags: [GitHub Actions, CI/CD, Hugo]
 toc: true
@@ -20,7 +21,7 @@ The main branch requires the `validate` status check. A failing check should be 
 
 ## Deployment
 
-The [deployment workflow](https://github.com/cafecitosoftware/cafecito-software-website/blob/main/.github/workflows/deploy.yml) runs on changes to main and supports manual deployment from main. It builds and validates independently, confirms the configured Pages URL, uploads the generated artifact, and deploys it.
+The [deployment workflow](https://github.com/cafecitosoftware/cafecito-software-website/blob/main/.github/workflows/deploy.yml) runs on changes to main, on Wednesday mornings for scheduled articles, and supports manual deployment from main. Hugo excludes articles with a future publication date from normal builds. It builds and validates independently, confirms the configured Pages URL, uploads the generated artifact, and deploys it.
 
 The production deployment job uses Pages and identity-token permissions; the PR validation workflow does not need those permissions.
 
