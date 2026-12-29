@@ -1,6 +1,6 @@
 # Cafecito Software website
 
-The official website of Cafecito Software, an independent software studio. The initial release showcases [Oreo Flavors](https://github.com/cafecitosoftware/oreo-flavors) only.
+The official website of Cafecito Software, an independent software studio. The website showcases [Oreo Flavors](https://github.com/cafecitosoftware/oreo-flavors) only.
 
 ## Development
 
@@ -21,7 +21,9 @@ python3 scripts/check_site.py public --prefix /cafecito-software-website/
 
 - `content/` — editable pages, blog entries, project bundles.
 - `themes/cafecito/` — bespoke templates, SCSS and browser scripts.
-- `data/social.yaml` — official social links.
+- `data/social.yaml` — official company links.
+- `static/images/brand/` — Moka pot logo and editable social artwork.
+- `static/images/projects/` — actual project screenshots.
 - `scripts/check_site.py` — rendered-site checks (including internal links).
 - `.github/workflows/` — build validation and GitHub Pages deployment.
 
@@ -33,7 +35,7 @@ Live site: [Cafecito Software](https://cafecitosoftware.github.io/cafecito-softw
 
 Two workflows have distinct responsibilities:
 
-- **Hugo CI** (`ci.yml`): builds and validates pull requests targeting `main`. It can also be run manually and has no Pages deployment permissions.
+- **Hugo CI** (`ci.yml`): builds and validates pull requests targeting `main`. It also audits the homepage in Lighthouse mobile and desktop modes, can run manually, and has no Pages deployment permissions.
 - **Deploy Hugo to GitHub Pages** (`deploy.yml`): builds, validates, and publishes pushes to `main`, including merged pull requests. Manual runs deploy only from `main`. The build must pass before deployment runs.
 
 Keep the Hugo version and validation command consistent across both workflows. Configure the `validate` status check from Hugo CI as a required check in the main branch ruleset if it is not already required.

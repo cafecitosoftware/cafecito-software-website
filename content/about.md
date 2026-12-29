@@ -1,15 +1,15 @@
 ---
 title: About
-description: Meet Cafecito Software and its founder, Bert Cafecito.
+description: An independent software studio fueled by coffee and curiosity.
 ---
-Cafecito Software is an independent software studio founded by Bert Cafecito, a software and data engineer with a passion for solving problems, learning, and building useful things.
+Cafecito Software is an independent software studio building useful applications, open-source projects, and open data. Our Moka pot logo is a nod to the coffee that inspires our name and the small, everyday rituals that fuel creative work.
 
-Our approach is simple: start with a real problem, make the experience thoughtful, and share what we learn.
+We start with a real problem, make the experience thoughtful, and share what we learn.
 
 ## What guides us
 
-- **Build:** pragmatic tools and applications that solve interesting problems.
-- **Share:** open-source projects and data when they can help others.
-- **Teach:** practical lessons from engineering and experimentation.
+- **Build:** practical, approachable software that solves interesting problems.
+- **Share:** open-source projects and data that invite collaboration.
+- **Teach:** lessons from engineering, experimentation, and curiosity.
 
-Our first featured project is [Oreo Flavors]({{< relref "/projects/oreo-flavors" >}}). Follow the [blog]({{< relref "/blog" >}}) for updates.
+Our featured project is [Oreo Flavors]({{< relref "/projects/oreo-flavors" >}}), a community-maintained flavor catalog and tasting tracker. Explore the [blog]({{< relref "/blog" >}}) for project news and engineering notes.

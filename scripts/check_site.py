@@ -12,6 +12,8 @@ class Page(HTMLParser):
         self.ids = set()
         self.headings = 0
         self.has_title = False
+        self.missing_alt = False
+        self.has_icon = False
         self.has_canonical = False
         self.has_description = False
         self.json_ld = []
@@ -19,6 +21,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "img" and "alt" not in attrs:
+            self.missing_alt = True
+        if tag == "link" and attrs.get("rel") == "icon":
+            self.has_icon = True
         if tag == "h1":
             self.headings += 1
         if tag == "title":
@@ -57,13 +63,24 @@ def main():
         "about/index.html", "contact/index.html", "privacy/index.html",
         "ai-usage/index.html", "404.html", "sitemap.xml", "robots.txt",
         "blog/index.xml", "images/social-preview.jpg",
+        "blog/brand-identity-and-website-polish/index.html",
+        "favicon.svg", "favicon.ico", "apple-touch-icon.png",
+        "images/brand/moka-pot.svg", "images/brand/logo-1024.png",
+        "images/brand/social-card.jpg", "images/brand/social-card.svg",
+        "images/projects/oreo-flavors/tracker.jpg", "images/projects/oreo-flavors/catalog.jpg",
     ]
     errors = [f"Missing {path}" for path in required if not (root / path).is_file()]
     pages = {}
     for path in root.rglob("*.html"):
         page = Page()
         try:
-            page.feed(path.read_text(encoding="utf-8"))
+            html = path.read_text(encoding="utf-8")
+            page.feed(html)
+            forbidden = ("https://x.com/bertcafecito", "https://bsky.app/profile/bertcafecito", "https://github.com/bertcafecito", "linkedin.com/in/", "Bert Cafecito")
+            if any(value.lower() in html.lower() for value in forbidden):
+                errors.append(f"{path.relative_to(root)}: personal profile reference")
+            if page.missing_alt or not page.has_icon:
+                errors.append(f"{path.relative_to(root)}: missing image alt attribute or favicon")
         except (ValueError, OSError) as exc:
             errors.append(f"{path.relative_to(root)}: {exc}")
             continue
@@ -98,7 +115,7 @@ def main():
     project_root = root / "projects"
     project_pages = sorted(p.relative_to(project_root).as_posix() for p in project_root.rglob("index.html") if p.parent != project_root)
     if project_pages != ["oreo-flavors/index.html"]:
-        errors.append(f"Unexpected v0.1.0 project pages: {project_pages}")
+        errors.append(f"Unexpected project pages: {project_pages}")
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"Validated {len(pages)} HTML pages and internal links (base path {prefix}).")

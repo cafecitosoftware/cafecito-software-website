@@ -1,2 +1,2 @@
 {{ define "main" }}<section class="wrap section"><header class="page-heading"><h1>{{ .Title }}</h1><div class="intro">{{ .Content }}</div></header>
-{{ if eq .Section "projects" }}<div class="project-list">{{ range .Pages.ByTitle }}{{ partial "project-card.html" . }}{{ end }}</div>{{ else }}{{ range .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}{{ end }}</section>{{ end }}
+{{ if eq .Section "projects" }}<div class="project-list">{{ range .Pages.ByTitle }}{{ partial "project-card.html" (dict "page" . "heading" "h2") }}{{ end }}</div>{{ else }}{{ range .Pages.ByDate.Reverse }}{{ partial "post-row.html" (dict "page" . "heading" "h2") }}{{ end }}{{ end }}</section>{{ end }}

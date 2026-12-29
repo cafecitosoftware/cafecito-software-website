@@ -8,6 +8,13 @@ coverAlt: Oreo Flavors project promotional artwork
 website: https://cafecitosoftware.github.io/oreo-flavors/
 repository: https://github.com/cafecitosoftware/oreo-flavors
 tags: [Open source, Open data, Community]
+screenshots:
+  - src: images/projects/oreo-flavors/tracker.jpg
+    alt: Oreo Flavors tracker showing the tasting progress and filtering tools.
+    caption: Personal tasting progress and filters.
+  - src: images/projects/oreo-flavors/catalog.jpg
+    alt: Oreo Flavors catalog showing flavor cards and tasting controls.
+    caption: Browse the flavor catalog and record your tastings.
 ---
 Discover new flavors, keep a personal tasting checklist, and explore a growing catalog of sandwich cookies from around the world.
 

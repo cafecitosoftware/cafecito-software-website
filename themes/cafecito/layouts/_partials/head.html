@@ -17,12 +17,17 @@
 {{ end }}
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $description }}">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<meta property="og:image:alt" content="{{ .Params.coverAlt | default "Cafecito Software Moka pot logo and wordmark" }}">
+<meta name="twitter:image:alt" content="{{ .Params.coverAlt | default "Cafecito Software Moka pot logo and wordmark" }}">
 <meta name="color-scheme" content="light dark">
 {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ .Permalink }}">{{ end }}
 {{ $css := resources.Get "scss/main.scss" | css.Sass | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ with resources.Get "js/theme-init.js" }}<script src="{{ .RelPermalink }}"></script>{{ end }}
-{{ $org := dict "@type" "Organization" "name" site.Title "url" site.BaseURL "sameAs" (slice "https://github.com/cafecitosoftware" "https://x.com/bertcafecito" "https://bsky.app/profile/bertcafecito.bsky.social") }}
+{{ $org := dict "@type" "Organization" "name" site.Title "url" site.BaseURL "logo" ("images/brand/logo-1024.png" | absURL) "sameAs" (slice "https://github.com/cafecitosoftware") }}
 {{ $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" site.BaseURL "publisher" $org }}
 {{ if and (eq .Section "blog") .IsPage }}{{ $schema = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "publisher" $org }}{{ end }}
 <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
