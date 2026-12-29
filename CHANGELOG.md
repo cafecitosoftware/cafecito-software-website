@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.5.0 — Community and engagement
+
+- Add static Pagefind search for published articles and projects, accessible keyboard controls, and no third-party runtime service.
+- Add article sharing, copy-link support, RSS subscription links, a homepage community call to action and GitHub issue templates.
+- Display public build-time Oreo Flavors metrics when available; keep the January 2027 publishing schedule and all existing privacy and Pages protections.
 
 - Schedule four approved blog articles for the Wednesdays of January 2027 using Hugo publication timestamps and the existing Pages deployment workflow.
 - Validate future-dated posts separately from the production output; keep the usual PR and deployment protections.

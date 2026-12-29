@@ -183,6 +183,7 @@ def main():
     parser.add_argument("--prefix", default="/")
     parser.add_argument("--preview-drafts", action="store_true", help="Validate a separate build that includes drafts.")
     parser.add_argument("--preview-future", action="store_true", help="Validate a separate build that includes future publication dates.")
+    parser.add_argument("--search-index", action="store_true", help="Check the production Pagefind bundle and indexed page count.")
     parser.add_argument("--as-of", type=datetime.fromisoformat, help="Use the same ISO-8601 clock as a simulated Hugo build.")
     args = parser.parse_args()
     now = args.as_of or datetime.now(timezone.utc)
@@ -193,6 +194,7 @@ def main():
     required = [
         "index.html", "projects/index.html", "projects/oreo-flavors/index.html",
         "blog/index.html", "blog/introducing-cafecito-software/index.html",
+        "blog/community-and-engagement/index.html", "search/index.html",
         "about/index.html", "contact/index.html", "privacy/index.html",
         "ai-usage/index.html", "404.html", "sitemap.xml", "robots.txt",
         "blog/index.xml", "images/social-preview.jpg",
@@ -276,6 +278,21 @@ def main():
     if project_pages != ["oreo-flavors/index.html"]:
         errors.append(f"Unexpected project pages: {project_pages}")
     validate_seo(root, prefix, pages, errors)
+    if args.search_index:
+        try:
+            entry = json.loads((root / "pagefind/pagefind-entry.json").read_text(encoding="utf-8"))
+            indexed = sum(language["page_count"] for language in entry["languages"].values())
+            eligible = sum(
+                1 for path in pages
+                if re.fullmatch(r"(?:blog|projects)/[^/]+/index\.html", path.relative_to(root).as_posix())
+            )
+            if indexed != eligible:
+                errors.append(f"Pagefind indexed {indexed} pages; expected {eligible} published articles/projects")
+            if not (root / "pagefind/pagefind.js").is_file():
+                errors.append("Missing local Pagefind browser bundle")
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            errors.append(f"Invalid Pagefind search index: {exc}")
+
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"Validated {len(pages)} HTML pages, internal links, SEO metadata, schema, sitemap and RSS (base path {prefix}).")

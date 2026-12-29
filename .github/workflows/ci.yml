@@ -21,10 +21,15 @@ jobs:
           tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
           sudo install /tmp/hugo /usr/local/bin/hugo
           hugo version
+      - name: Fetch public project statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/fetch_github_stats.py
       - name: Build and validate GitHub Pages site
         run: |
           hugo --minify --panicOnWarning
-          python3 scripts/check_site.py public --prefix /cafecito-software-website/
+          npx --yes pagefind@1.6.0 --site public
+          python3 scripts/check_site.py public --prefix /cafecito-software-website/ --search-index
       - name: Validate draft and scheduled article preview
         run: |
           hugo --minify --panicOnWarning --buildDrafts --buildFuture --destination /tmp/cafecito-draft-preview
@@ -42,6 +47,8 @@ jobs:
           url=http://127.0.0.1:8131/cafecito-software-website/
           curl --fail --silent --retry 8 --retry-connrefused "$url" >/dev/null
           export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          npm install --prefix /tmp/cafecito-browser-test --no-save --no-package-lock playwright@1.58.2
+          NODE_PATH=/tmp/cafecito-browser-test/node_modules node scripts/check_search.cjs "$url"
           for mode in mobile desktop; do
             flags=()
             if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi

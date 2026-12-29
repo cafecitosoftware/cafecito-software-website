@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="wrap section article search-page">
+  <header class="page-heading"><h1>{{ .Title }}</h1><p class="intro">{{ .Description }}</p></header>
+  <form id="site-search" class="search-form" role="search" data-bundle="{{ "pagefind/pagefind.js" | relURL }}" data-base="{{ site.Home.RelPermalink }}">
+    <label for="search-query">Search articles and projects</label>
+    <div class="search-controls"><input id="search-query" type="search" name="q" placeholder="e.g. Python, Oreo, Hugo" required maxlength="150" autocomplete="off"><button type="submit" class="button primary">Search</button></div>
+  </form>
+  <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+  <ol id="search-results" class="search-results"></ol>
+  <noscript><p>Search requires JavaScript. Browse the <a href="{{ "blog/" | relURL }}">blog</a> or <a href="{{ "projects/" | relURL }}">projects</a> instead.</p></noscript>
+  <p class="search-help"><a href="{{ "blog/" | relURL }}">Browse all articles</a> · <a href="{{ "projects/" | relURL }}">Browse projects</a></p>
+</section>
+{{ with resources.Get "js/search.js" }}<script src="{{ .RelPermalink }}" type="module"></script>{{ end }}
+{{ end }}

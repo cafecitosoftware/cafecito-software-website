@@ -3,7 +3,7 @@
   <div class="project-copy">
     <div class="tags">{{ range .Params.projectTags }}<span>{{ . }}</span>{{ end }}</div>
     {{ if eq $heading "h2" }}<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ else }}<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ end }}
-    <p>{{ .Description }}</p>
+    <p>{{ .Description }}</p>{{ partial "project-stats.html" . }}
     <div class="actions"><a class="button primary" href="{{ .RelPermalink }}">Explore project <span aria-hidden="true">↗</span></a>{{ with .Params.repository }}<a class="text-link" href="{{ . }}">GitHub repository <span aria-hidden="true">↗</span></a>{{ end }}</div>
   </div>
 </article>{{ end }}
