@@ -14,7 +14,7 @@ Open http://localhost:1313.
 
 ```sh
 hugo --minify --panicOnWarning
-python3 scripts/check_site.py public
+python3 scripts/check_site.py public --prefix /cafecito-software-website/
 ```
 
 ## Structure
@@ -23,15 +23,17 @@ python3 scripts/check_site.py public
 - `themes/cafecito/` — bespoke templates, SCSS and browser scripts.
 - `data/social.yaml` — official social links.
 - `scripts/check_site.py` — rendered-site checks (including internal links).
-- `.github/workflows/` — build validation and release deployment.
+- `.github/workflows/` — build validation and GitHub Pages deployment.
 
 Create a project with `hugo new content projects/my-project/index.md`. Supply its description, real project URLs, and cover image in the front matter and bundle. Set `featured: true` to show it on the homepage. Create a blog post with `hugo new content blog/my-post.md`. Review drafts before publishing.
 
 ## Deployment
 
-CI validates root and subpath deployments on pull requests and pushes to main. The deployment workflow runs on manual dispatch or version tags, not on pull requests. Enable **Settings → Pages → GitHub Actions** first; private repositories require an eligible GitHub plan. The workflow reads the actual Pages base URL, so it supports both default Pages URLs and a configured custom domain. Configure and verify the intended custom domain in GitHub Pages and the domain provider before pointing DNS. The proposed canonical domain in `hugo.yaml` is `cafecitosoftware.com`; update it if another domain is selected.
+Live site: [Cafecito Software](https://cafecitosoftware.github.io/cafecito-software-website/).
 
-After CI passes, merge the release PR, configure Pages, and tag the merged commit `v0.1.0`. Review deployment status in Actions before announcing the site.
+A single workflow validates pull requests and builds and deploys the site automatically when changes are merged into main. Manual runs from main can also deploy. In **Settings → Pages → Build and deployment**, select **GitHub Actions**. The default GitHub Pages project URL is configured in `hugo.yaml`; do not configure a custom domain or add a CNAME file until explicitly requested.
+
+Review the workflow results in Actions after merging. A release tag is not required for a deployment.
 
 ## Privacy and licensing
 
