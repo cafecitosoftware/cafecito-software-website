@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 — Developer experience and maintainability
+
+- Add a branded README with linked build, deployment, stack, repository and license badges.
+- Pin Hugo, Node and Python, lock development-only npm tools, and improve Dev Container setup, editor recommendations and shared commands.
+- Keep the production build identical between CI and deployment; validate documentation and workflows, expand Playwright coverage and enforce Lighthouse quality gates.
+- Retain Lighthouse diagnostics and report external link health separately from blocking internal link checks. Configure limited monthly dependency updates for development tools and GitHub Actions.
+- Document architecture decisions, content publishing, security reporting, release and rollback; retain the Wednesday publishing schedule and existing privacy, licensing and Pages constraints.
+
 ## v0.5.0 — Community and engagement
 
 - Add static Pagefind search for published articles and projects, accessible keyboard controls, and no third-party runtime service.

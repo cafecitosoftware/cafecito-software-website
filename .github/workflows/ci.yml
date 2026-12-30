@@ -11,58 +11,62 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+      - name: Install development tools
+        run: npm ci
       - name: Install Hugo Extended
-        run: |
-          curl --fail --silent --show-error --location https://github.com/gohugoio/hugo/releases/download/v0.147.9/hugo_extended_0.147.9_linux-amd64.tar.gz -o /tmp/hugo.tar.gz
-          tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
-          sudo install /tmp/hugo /usr/local/bin/hugo
-          hugo version
+        run: bash scripts/install_hugo.sh
+      - name: Validate source formatting and documentation
+        run: npm run lint
+      - name: Validate GitHub Actions
+        run: bash scripts/check_workflows.sh
       - name: Fetch public project statistics
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/fetch_github_stats.py
       - name: Build and validate GitHub Pages site
-        run: |
-          hugo --minify --panicOnWarning
-          npx --yes pagefind@1.6.0 --site public
-          python3 scripts/check_site.py public --prefix /cafecito-software-website/ --search-index
+        run: npm run build
       - name: Validate draft and scheduled article preview
-        run: |
-          hugo --minify --panicOnWarning --buildDrafts --buildFuture --destination /tmp/cafecito-draft-preview
-          python3 scripts/check_site.py /tmp/cafecito-draft-preview --prefix /cafecito-software-website/ --preview-drafts --preview-future
-          test -s /tmp/cafecito-draft-preview/blog/exploring-oreo-flavors-with-python/index.html
-          grep -q 'TableOfContents' /tmp/cafecito-draft-preview/blog/exploring-oreo-flavors-with-python/index.html
-          grep -q 'highlight' /tmp/cafecito-draft-preview/blog/exploring-oreo-flavors-with-python/index.html
+        run: npm run test:preview
       - name: Audit homepage on mobile and desktop
-        run: |
-          mkdir -p /tmp/cafecito-audit
-          ln -s "$PWD/public" /tmp/cafecito-audit/cafecito-software-website
-          python3 -m http.server 8131 --bind 127.0.0.1 --directory /tmp/cafecito-audit &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          url=http://127.0.0.1:8131/cafecito-software-website/
-          curl --fail --silent --retry 8 --retry-connrefused "$url" >/dev/null
-          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
-          npm install --prefix /tmp/cafecito-browser-test --no-save --no-package-lock playwright@1.58.2
-          NODE_PATH=/tmp/cafecito-browser-test/node_modules node scripts/check_search.cjs "$url"
-          for mode in mobile desktop; do
-            flags=()
-            if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
-            npx --yes lighthouse@12.8.2 "$url" "${flags[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/lighthouse-$mode.json" --chrome-flags="--headless --no-sandbox" --quiet
-          done
-          python3 - <<'PY'
-          import json
-          for mode in ("mobile", "desktop"):
-              with open(f"/tmp/lighthouse-{mode}.json") as file:
-                  report = json.load(file)
-              scores = {name: round(value["score"] * 100) for name, value in report["categories"].items()}
-              print(f"{mode}: {scores}")
-              if scores["seo"] != 100:
-                  raise SystemExit(f"{mode}: SEO score is not 100")
-              if scores["accessibility"] < 90:
-                  raise SystemExit(f"{mode}: accessibility score below 90")
-          PY
+        run: npm run test:browser
+      - name: Retain Lighthouse and server diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-audit
+          path: .audit/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
+  external-links:
+    # External services may rate-limit CI. Broken internal links are already a hard failure.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Report external link health
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --timeout 15 --max-retries 1
+            --exclude 'https?://(localhost|127\.0\.0\.1)'
+            './README.md' './docs/**/*.md' './content/**/*.md'
+          fail: false
