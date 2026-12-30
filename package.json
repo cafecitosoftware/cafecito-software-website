@@ -18,8 +18,8 @@
     "format": "prettier --write .devcontainer/devcontainer.json .markdownlint.json .prettierrc.json .vscode/extensions.json package.json scripts/check_search.cjs"
   },
   "devDependencies": {
-    "lighthouse": "12.8.2",
-    "markdownlint-cli2": "0.18.1",
+    "lighthouse": "13.9.1",
+    "markdownlint-cli2": "0.25.0",
     "pagefind": "1.6.0",
     "playwright": "1.58.2",
     "prettier": "3.6.2"

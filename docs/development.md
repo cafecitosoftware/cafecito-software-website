@@ -39,12 +39,12 @@ Hugo's development server does not build Pagefind. Run the production build and 
 
 ## Quality gates
 
-The required `validate` job runs Markdownlint, Prettier, actionlint, production and preview builds, Playwright, and Lighthouse. Lighthouse requires at least 95 for performance and 100 for accessibility, best practices and SEO in both modes. The CI artifact includes JSON audit reports and the local server log for diagnosis.
+The required `validate` job checks npm advisories (fails for high/critical findings) and runs Markdownlint, Prettier, actionlint, production and preview builds, Playwright, and Lighthouse. Lighthouse requires at least 95 for performance and 100 for accessibility, best practices and SEO in both modes. The CI artifact includes JSON audit reports and the local server log for diagnosis.
 
 External link checking uses Lychee in a separate advisory job; transient service errors should not block deployment. Broken internal site links remain a hard failure.
 
 ## Dependencies
 
-All npm dependencies are development-only and use exact direct versions plus an npm lockfile. Use `npm ci`, not ad hoc unversioned installs. When upgrading, update the manifest and lockfile together, review the diff, and run the full check suite. Dependabot proposes at most two monthly PRs per ecosystem; changes are reviewed, not automatically merged. Update Hugo and Node version files and Dev Container feature versions together.
+All npm dependencies are development-only and use exact direct versions plus an npm lockfile. Run `npm audit --audit-level=high` to inspect advisories; review low and moderate findings during dependency maintenance. Use `npm ci`, not ad hoc unversioned installs. When upgrading, update the manifest and lockfile together, review the diff, and run the full check suite. Dependabot proposes at most two monthly PRs per ecosystem; changes are reviewed, not automatically merged. Update Hugo and Node version files and Dev Container feature versions together.
 
 Never commit `public/`, `node_modules/`, `.audit/`, generated statistics, credentials or local editor state.

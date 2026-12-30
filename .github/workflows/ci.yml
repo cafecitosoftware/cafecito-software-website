@@ -27,6 +27,8 @@ jobs:
           python-version-file: .python-version
       - name: Install development tools
         run: npm ci
+      - name: Audit development dependencies
+        run: npm audit --audit-level=high
       - name: Install Hugo Extended
         run: bash scripts/install_hugo.sh
       - name: Validate source formatting and documentation
