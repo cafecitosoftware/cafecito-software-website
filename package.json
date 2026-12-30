@@ -1,0 +1,27 @@
+{
+  "name": "cafecito-software-website",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Development tools for the Cafecito Software Hugo website",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "hugo server --bind 0.0.0.0",
+    "preview": "hugo server --buildDrafts --buildFuture --bind 0.0.0.0",
+    "build": "bash scripts/build.sh",
+    "test:preview": "bash scripts/check_preview.sh",
+    "test:browser": "bash scripts/audit_site.sh",
+    "lint:markdown": "markdownlint-cli2 README.md AGENTS.md CHANGELOG.md CONTRIBUTING.md SECURITY.md 'docs/**/*.md'",
+    "lint:format": "prettier --check .devcontainer/devcontainer.json .markdownlint.json .prettierrc.json .vscode/extensions.json package.json scripts/check_search.cjs",
+    "lint": "npm run lint:markdown && npm run lint:format",
+    "format": "prettier --write .devcontainer/devcontainer.json .markdownlint.json .prettierrc.json .vscode/extensions.json package.json scripts/check_search.cjs"
+  },
+  "devDependencies": {
+    "lighthouse": "13.9.1",
+    "markdownlint-cli2": "0.25.0",
+    "pagefind": "1.6.0",
+    "playwright": "1.58.2",
+    "prettier": "3.6.2"
+  }
+}

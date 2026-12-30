@@ -2,6 +2,11 @@
 /resources/_gen/
 .hugo_build.lock
 .DS_Store
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 __pycache__/
 /data/github_stats.json
+/node_modules/
+/.audit/
+/playwright-report/
+/test-results/

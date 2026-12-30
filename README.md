@@ -1,23 +1,49 @@
 # Cafecito Software website
 
+<p align="center">
+  <a href="https://cafecitosoftware.github.io/cafecito-software-website/">
+    <img src="static/images/brand/logo-1024.png" width="144" alt="Cafecito Software Moka pot logo">
+  </a>
+</p>
+
+<p align="center"><strong>Small studio. Thoughtful software. Fueled by cafecito.</strong></p>
+
+[![Visit website](https://img.shields.io/badge/visit-website-7B4B2A?style=for-the-badge&logo=githubpages&logoColor=white)](https://cafecitosoftware.github.io/cafecito-software-website/)
+[![Hugo CI](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/ci.yml/badge.svg)](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/ci.yml)
+[![Pages deployment](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/deploy.yml)
+[![Version](https://img.shields.io/badge/version-v0.6.0-966342?style=flat-square)](CHANGELOG.md)
+[![Hugo Extended](https://img.shields.io/badge/Hugo_Extended-0.147.9-FF4088?style=flat-square&logo=hugo&logoColor=white)](https://gohugo.io/)
+[![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Pagefind](https://img.shields.io/badge/search-Pagefind-6B705C?style=flat-square)](https://pagefind.app/)
+[![GitHub stars](https://img.shields.io/github/stars/cafecitosoftware/cafecito-software-website?style=flat-square&logo=github)](https://github.com/cafecitosoftware/cafecito-software-website)
+[![Last commit](https://img.shields.io/github/last-commit/cafecitosoftware/cafecito-software-website?style=flat-square)](https://github.com/cafecitosoftware/cafecito-software-website/commits/main/)
+[![License](https://img.shields.io/badge/license-All_rights_reserved-534036?style=flat-square)](LICENSE)
+
 The official website of Cafecito Software, an independent software studio. The website showcases [Oreo Flavors](https://github.com/cafecitosoftware/oreo-flavors) only.
 
-## Development
+If you enjoy the studio's work, consider [starring this repository](https://github.com/cafecitosoftware/cafecito-software-website). Stars help people discover the project and show what readers find useful.
 
-Requirements: Hugo Extended **0.147.9**, Python 3, Node.js/npm (Pagefind search index), and Git. Alternatively open the repository in VS Code with the Dev Containers extension.
+## Quick start
+
+The easiest way to develop is to open the repository in VS Code and select **Reopen in Container**. For a native setup, install Hugo Extended 0.147.9, Node.js 24.24.0, Python 3.12, Git, and (for browser audits) Chrome or Chromium.
 
 ```sh
-hugo server --bind 0.0.0.0
+npm ci
+npm run dev
 ```
 
 Open http://localhost:1313.
 
 ```sh
-python3 scripts/fetch_github_stats.py  # optional, public build-time GitHub counts
-hugo --minify --panicOnWarning
-npx --yes pagefind@1.6.0 --site public
-python3 scripts/check_site.py public --prefix /cafecito-software-website/ --search-index
+npm run lint
+npm run build           # clean Hugo build, Pagefind, rendered-site validation
+npm run test:preview    # separately validate drafts and scheduled articles
+npm run test:browser    # Playwright, mobile/desktop Lighthouse
 ```
+
+The browser audit serves the generated website under its production project URL prefix. Optional public project counts can be refreshed with `python3 scripts/fetch_github_stats.py`. The site still builds if GitHub statistics are unavailable.
+
+See the [development guide](docs/development.md) for tool versions, local setup and troubleshooting.
 
 ## Structure
 
@@ -52,11 +78,21 @@ Two workflows have distinct responsibilities:
 - **Hugo CI** (`ci.yml`): builds and validates pull requests targeting `main`. It also audits the homepage in Lighthouse mobile and desktop modes, can run manually, and has no Pages deployment permissions.
 - **Deploy Hugo to GitHub Pages** (`deploy.yml`): builds, validates, and publishes pushes to `main`, including merged pull requests. Scheduled runs rebuild every Wednesday at approximately 9:07 AM Eastern to publish eligible articles. Manual runs deploy only from `main`. The build must pass before deployment runs.
 
-Keep the Hugo version and validation command consistent across both workflows. Configure the `validate` status check from Hugo CI as a required check in the main branch ruleset if it is not already required.
+Both workflows use the same version files, locked npm development tools and production build script. Configure the `validate` status check from Hugo CI as a required check in the main branch ruleset if it is not already required.
 
- In **Settings → Pages → Build and deployment**, select **GitHub Actions**. The default GitHub Pages project URL is configured in `hugo.yaml`; do not configure a custom domain or add a CNAME file until explicitly requested.
+In **Settings → Pages → Build and deployment**, select **GitHub Actions**. The default GitHub Pages project URL is configured in `hugo.yaml`; do not configure a custom domain or add a CNAME file until explicitly requested.
 
-Review the workflow results in Actions after merging. A release tag is not required for a deployment.
+Review the workflow results in Actions after merging. A release tag is not required for a deployment. See the [release guide](docs/releasing.md) for release validation and rollback.
+
+## Maintainer guides
+
+- [Architecture and decisions](docs/architecture.md)
+- [Development and quality checks](docs/development.md)
+- [Editorial guide](docs/editorial-guide.md) and [publishing checklist](docs/publishing.md)
+- [Release and rollback](docs/releasing.md)
+- [Contributions](CONTRIBUTING.md), [security reports](SECURITY.md), and [changelog](CHANGELOG.md)
+
+README badges are GitHub-only documentation; they are not embedded in the deployed website.
 
 ## Privacy and licensing
 

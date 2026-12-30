@@ -2,11 +2,26 @@
   "name": "Cafecito Software — Hugo",
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
   "features": {
-    "ghcr.io/devcontainers/features/hugo:1": {"version": "0.147.9", "extended": true},
-    "ghcr.io/devcontainers/features/python:1": {"version": "3.12"},
-    "ghcr.io/devcontainers/features/node:1": {"version": "24"}
+    "ghcr.io/devcontainers/features/hugo:1": { "version": "0.147.9", "extended": true },
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "24.24.0" }
   },
-  "forwardPorts": [1313],
-  "portsAttributes": {"1313": {"label": "Hugo development server", "onAutoForward": "openBrowser"}},
-  "postCreateCommand": "hugo version"
+  "forwardPorts": [1313, 8131],
+  "portsAttributes": {
+    "1313": { "label": "Hugo development server", "onAutoForward": "openBrowser" },
+    "8131": { "label": "Production site audit", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "davidanson.vscode-markdownlint",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode",
+        "ms-python.python",
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions"
+      ]
+    }
+  },
+  "postCreateCommand": "hugo version && node --version && python3 --version && npm ci"
 }

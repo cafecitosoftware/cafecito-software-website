@@ -28,7 +28,7 @@ related:
       weight: 80
 params:
   description: Independent software studio sharing open-source projects, useful applications, and open data. Explore the Oreo Flavors tasting checklist and dataset.
-  version: v0.5.0
+  version: v0.6.0
   socialImage: images/brand/social-card.jpg
 menus:
   main:

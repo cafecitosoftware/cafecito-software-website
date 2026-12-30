@@ -8,5 +8,5 @@ cover: ""
 coverAlt: ""
 website: ""
 repository: ""
-tags: []
+projectTags: []
 ---
