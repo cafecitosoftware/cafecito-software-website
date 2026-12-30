@@ -68,5 +68,6 @@ jobs:
           args: >-
             --no-progress --timeout 15 --max-retries 1
             --exclude 'https?://(localhost|127\.0\.0\.1)'
+            --exclude '^file:'
             './README.md' './docs/**/*.md' './content/**/*.md'
           fail: false

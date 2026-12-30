@@ -15,7 +15,7 @@
 [![Hugo Extended](https://img.shields.io/badge/Hugo_Extended-0.147.9-FF4088?style=flat-square&logo=hugo&logoColor=white)](https://gohugo.io/)
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Pagefind](https://img.shields.io/badge/search-Pagefind-6B705C?style=flat-square)](https://pagefind.app/)
-[![GitHub stars](https://img.shields.io/github/stars/cafecitosoftware/cafecito-software-website?style=flat-square&logo=github)](https://github.com/cafecitosoftware/cafecito-software-website/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/cafecitosoftware/cafecito-software-website?style=flat-square&logo=github)](https://github.com/cafecitosoftware/cafecito-software-website)
 [![Last commit](https://img.shields.io/github/last-commit/cafecitosoftware/cafecito-software-website?style=flat-square)](https://github.com/cafecitosoftware/cafecito-software-website/commits/main/)
 [![License](https://img.shields.io/badge/license-All_rights_reserved-534036?style=flat-square)](LICENSE)
 
