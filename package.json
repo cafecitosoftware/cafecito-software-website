@@ -1,6 +1,6 @@
 {
   "name": "cafecito-software-website",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "Development tools for the Cafecito Software Hugo website",
   "engines": {

@@ -1,0 +1,5 @@
+{{- $host := (urls.Parse .).Hostname | lower -}}
+{{- if in (slice "github.com" "www.github.com" "raw.githubusercontent.com") $host -}}{{ partial "social-icon.html" "github" }}
+{{- else if in (slice "x.com" "www.x.com" "twitter.com" "www.twitter.com") $host -}}{{ partial "social-icon.html" "x" }}
+{{- else if eq $host "bsky.app" -}}{{ partial "social-icon.html" "bluesky" }}
+{{- else if eq $host "dev.to" -}}{{ partial "social-icon.html" "dev" }}{{- end -}}

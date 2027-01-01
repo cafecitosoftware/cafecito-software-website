@@ -1,0 +1,9 @@
+{{- $url := urls.Parse . -}}
+{{- $base := urls.Parse site.Home.Permalink -}}
+{{- $external := false -}}
+{{- if $url.Host -}}
+  {{- $external = or (ne (lower $url.Host) (lower $base.Host)) (not (or (eq $url.Path (strings.TrimSuffix "/" $base.Path)) (hasPrefix $url.Path $base.Path))) -}}
+{{- else if in (slice "mailto" "tel") $url.Scheme -}}
+  {{- $external = false -}}
+{{- end -}}
+{{- return $external -}}

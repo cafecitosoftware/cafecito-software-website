@@ -1,0 +1,3 @@
+{{- $external := partial "is-external.html" .Destination -}}
+<a href="{{ .Destination }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ if $external }}{{ partial "social-icon-for-url.html" .Destination }}{{ end }}{{ .Text | safeHTML }}{{ if $external }}<span class="sr-only"> (opens in a new tab)</span>{{ end }}</a>
+{{- "" -}}

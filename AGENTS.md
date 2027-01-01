@@ -5,7 +5,7 @@
 - Oreo Flavors is the only published project. Do not add fictional projects, placeholders, or the Bayonne Community Portal without approval.
 - Use page-relative URLs via Hugo helpers; verify the default GitHub Pages project subpath. Do not configure a custom domain or add a CNAME file until explicitly requested.
 - Preserve accessible semantic markup, keyboard navigation, responsive design, and reduced-motion support.
-- Do not add analytics, third-party scripts, cookies, tracking pixels, or personal contact information or personal/professional profile links without explicit approval.
+- Do not add analytics, third-party scripts, cookies, tracking pixels, or personal contact information without explicit approval. The owner approved Bert Cafecito GitHub, X, Bluesky and DEV Community links in v0.7.0; other personal/professional links still require approval. Use local icons for social links; open external website links in a new tab with noopener noreferrer and internal links in the same tab.
 - Keep unique search titles and descriptions, canonical project URLs, discoverable RSS, accurate schema metadata, and sitemap coverage. No fabricated reviews, keyword stuffing, or search-console verification without approval.
 - Follow `docs/editorial-guide.md`; new articles start as drafts, and only publish with the owner's approval. Keep publishing and draft preview validation separate. Index only published blog and project pages with Pagefind; never index draft previews. Github counts are optional build-time public data; never commit generated statistics.
 - Verify project claims against their source repositories. Keep image credits and license notices.

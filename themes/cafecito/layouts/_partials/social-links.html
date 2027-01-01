@@ -1,0 +1,3 @@
+<div class="social-links">
+  {{ range . }}<a class="social-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ partial "social-icon.html" .icon }}<span>{{ .name }}</span><span class="sr-only"> (opens in a new tab)</span></a>{{ end }}
+</div>
