@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.0 — Community, content and link polish
+
+- Fix Oreo Flavors project artwork cropping across screen sizes (issue #20).
+- Add approved Bert Cafecito social profiles with local, accessible GitHub, X, Bluesky and DEV icons.
+- Open external website links in a new tab with safe opener isolation; keep internal navigation in the same tab.
+- Consolidate five December 29 launch announcements and the v0.6.0 milestone into one article, preserving the older URLs as redirects.
+- Add a DEV challenge article about the Cafecito 2026 Rewind archive, keep January publishing unchanged, and extend site and browser validation.
+
 ## v0.6.0 — Developer experience and maintainability
 
 - Add a branded README with linked build, deployment, stack, repository and license badges.

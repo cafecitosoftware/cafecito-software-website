@@ -1,1 +1,5 @@
-{{ define "main" }}<section class="wrap section article"><header class="page-heading"><h1>{{ .Title }}</h1><p class="intro">{{ .Description }}</p></header><div class="prose">{{ .Content }}</div><div class="contact-links">{{ range site.Data.social }}<a class="button secondary" href="{{ .url }}">{{ .name }} <span aria-hidden="true">↗</span></a>{{ end }}</div></section>{{ end }}
+{{ define "main" }}
+<section class="wrap section article"><header class="page-heading"><h1>{{ .Title }}</h1><p class="intro">{{ .Description }}</p></header><div class="prose">{{ .Content }}</div>
+<section class="community-panel" aria-labelledby="studio-social"><h2 id="studio-social">Cafecito Software</h2>{{ partial "social-links.html" site.Data.social.studio }}</section>
+<section class="community-panel" aria-labelledby="bert-social"><h2 id="bert-social">Follow Bert Cafecito</h2>{{ partial "social-links.html" site.Data.social.bert }}</section></section>
+{{ end }}

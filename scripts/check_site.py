@@ -12,6 +12,8 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.links = []
+        self.anchors = []
+        self.refresh = ""
         self.ids = set()
         self.headings = 0
         self.has_title = False
@@ -30,6 +32,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.anchors.append(attrs)
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
+            self.refresh = attrs.get("content", "")
         if tag == "img" and "alt" not in attrs:
             self.missing_alt = True
         if tag == "link" and attrs.get("rel") == "icon":
@@ -194,15 +200,15 @@ def main():
     required = [
         "index.html", "projects/index.html", "projects/oreo-flavors/index.html",
         "blog/index.html", "blog/introducing-cafecito-software/index.html",
-        "blog/community-and-engagement/index.html", "search/index.html",
+        "blog/cafecito-2026-rewind-dev-challenge/index.html", "search/index.html",
         "about/index.html", "contact/index.html", "privacy/index.html",
         "ai-usage/index.html", "404.html", "sitemap.xml", "robots.txt",
         "blog/index.xml", "images/social-preview.jpg",
         "blog/brand-identity-and-website-polish/index.html",
         "blog/seo-and-discoverability/index.html",
         "blog/blog-and-technical-content/index.html",
-        "blog/page/2/index.html", "categories/index.html", "tags/index.html",
-        "categories/announcements/index.html", "categories/announcements/page/2/index.html",
+        "categories/index.html", "tags/index.html",
+        "categories/announcements/index.html",
         "favicon.svg", "favicon.ico", "apple-touch-icon.png",
         "images/brand/moka-pot.svg", "images/brand/logo-1024.png",
         "images/brand/social-card.jpg", "images/brand/social-card.svg",
@@ -232,14 +238,43 @@ def main():
         if (root / article).is_file() != expected:
             errors.append(f"{article}: publication state incorrect (draft={draft}, future={future}, expected={expected})")
     pages = {}
+    aliases = {
+        f"blog/{slug}/index.html"
+        for slug in ("brand-identity-and-website-polish", "seo-and-discoverability",
+                     "blog-and-technical-content", "community-and-engagement")
+    }
+    canonical_intro = "https://cafecitosoftware.github.io" + prefix + "blog/introducing-cafecito-software/"
+    approved_social = {
+        "https://github.com/cafecitosoftware",
+        "https://github.com/bertcafecito",
+        "https://x.com/bertcafecito",
+        "https://bsky.app/profile/bertcafecito.bsky.social",
+        "https://dev.to/bertcafecito",
+    }
     for path in root.rglob("*.html"):
         page = Page()
         try:
             html = path.read_text(encoding="utf-8")
             page.feed(html)
-            forbidden = ("https://x.com/bertcafecito", "https://bsky.app/profile/bertcafecito", "https://github.com/bertcafecito", "linkedin.com/in/", "Bert Cafecito")
-            if any(value.lower() in html.lower() for value in forbidden):
-                errors.append(f"{path.relative_to(root)}: personal profile reference")
+            relative = path.relative_to(root).as_posix()
+            if relative in aliases:
+                if page.canonical != canonical_intro or page.refresh != f"0; url={canonical_intro}" or "noindex" not in page.meta.get("robots", ""):
+                    errors.append(f"{relative}: invalid legacy article redirect")
+                continue
+            if "linkedin.com/in/" in html.lower():
+                errors.append(f"{relative}: unapproved LinkedIn profile reference")
+            if not approved_social <= {a["href"] for a in page.anchors}:
+                errors.append(f"{relative}: approved social links missing")
+            for anchor in page.anchors:
+                target = urlsplit(anchor["href"])
+                external = (bool(target.netloc) and
+                            (target.netloc.lower() != "cafecitosoftware.github.io" or
+                             not (target.path.startswith(prefix) or target.path == prefix.rstrip("/"))))
+                if external and (anchor.get("target") != "_blank" or
+                                 not {"noopener", "noreferrer"} <= set(anchor.get("rel", "").split())):
+                    errors.append(f"{relative}: external link lacks tab isolation: {anchor['href']}")
+                if not external and anchor.get("target") == "_blank":
+                    errors.append(f"{relative}: internal link opens in a new tab: {anchor['href']}")
             if page.missing_alt or not page.has_icon:
                 errors.append(f"{path.relative_to(root)}: missing image alt attribute or favicon")
         except (ValueError, OSError) as exc:
@@ -278,6 +313,13 @@ def main():
     if project_pages != ["oreo-flavors/index.html"]:
         errors.append(f"Unexpected project pages: {project_pages}")
     validate_seo(root, prefix, pages, errors)
+    # Pagination should reflect current published article counts, not removed historical posts.
+    article_count = sum(1 for path in pages if re.fullmatch(r"blog/[^/]+/index\.html", path.relative_to(root).as_posix()))
+    expected_pagers = set(range(2, (article_count + 2) // 3 + 1))
+    actual_pagers = {int(p.parent.name) for p in (root / "blog/page").glob("*/index.html")}
+    if actual_pagers != expected_pagers:
+        errors.append(f"Blog pagination mismatch: expected {expected_pagers}, got {actual_pagers}")
+
     if args.search_index:
         try:
             entry = json.loads((root / "pagefind/pagefind-entry.json").read_text(encoding="utf-8"))

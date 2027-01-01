@@ -20,7 +20,7 @@ flowchart LR
 - `content/`: all public content, scheduled articles and project page bundles.
 - `themes/cafecito/`: local layouts, partials, SCSS and dependency-free JavaScript.
 - `static/`: local brand images, project screenshots and favicons.
-- `data/`: official organization links and optional generated GitHub statistics.
+- `data/`: approved organization and Bert Cafecito profile links, and optional generated GitHub statistics.
 - `scripts/`: build, validation, workflow lint and browser audit.
 - `.github/workflows/`: separate, read-only PR checks and main-only Pages deployment.
 
@@ -40,3 +40,7 @@ Each accepted record documents a decision and its trade-offs. Revisit the record
 Use Hugo URL helpers; the site is hosted under a project subpath, not a custom domain. Keep metadata, canonical URLs, RSS and the sitemap accurate. Draft and future content must never appear in the production search index or deployment. Public GitHub source can still expose unpublished article files, so do not write private material there.
 
 Preserve keyboard navigation, reduced-motion support, descriptive alternative text, and responsive layouts. No analytics, external runtime assets, or new public projects without explicit approval. Search Console and Bing verification remain deferred. README badges are not part of website rendering.
+
+## Social marks and external links
+
+The GitHub, X, Bluesky and DEV Community icon paths are from [Simple Icons v16.42.0](https://github.com/simple-icons/simple-icons/tree/16.42.0), distributed under CC0; brand names and marks belong to their respective owners. They are rendered inline with accessible text labels and no external runtime requests. Markdown's link render hook identifies external URLs; explicit template links use the same opener-isolation policy. Legacy December article URLs redirect to the original introduction rather than duplicating indexed content.

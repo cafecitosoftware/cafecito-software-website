@@ -5,6 +5,8 @@ description: Explore a free Oreo flavors checklist and tasting tracker. Browse c
 date: 2026-12-29
 featured: true
 cover: images/social-preview.jpg
+coverWidth: 1280
+coverHeight: 640
 coverAlt: Illustrated Oreo Flavor Tasting project cover with playful sandwich cookie characters
 website: https://cafecitosoftware.github.io/oreo-flavors/
 repository: https://github.com/cafecitosoftware/oreo-flavors
@@ -40,6 +42,6 @@ The source-supported catalog contains cookie varieties, collection categories, d
 
 [Star the repository](https://github.com/cafecitosoftware/oreo-flavors), [suggest a new flavor](https://github.com/cafecitosoftware/oreo-flavors/issues/new?template=new-flavor.yml), or [join the discussions](https://github.com/cafecitosoftware/oreo-flavors/discussions). You don't need to be a programmer to contribute.
 
-Read [how Cafecito Software is improving project discoverability]({{< relref "/blog/seo-and-discoverability" >}}), or explore [our projects]({{< relref "/projects" >}}).
+Read [how Cafecito Software is improving project discoverability]({{< relref "/blog/introducing-cafecito-software" >}}), or explore [our projects]({{< relref "/projects" >}}).
 
 This is an independent, community-maintained project and is not affiliated with or endorsed by the Oreo brand. Product names belong to their respective owners. The project cover comes from the [Oreo Flavors repository](https://github.com/cafecitosoftware/oreo-flavors/blob/main/assets/social-preview.jpg).

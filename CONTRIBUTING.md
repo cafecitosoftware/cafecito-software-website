@@ -11,4 +11,4 @@ Propose changes through the repository's issue templates. Discuss scope before i
 5. Update tests and the [changelog](CHANGELOG.md) where appropriate. Document any checks you could not run.
 6. Open a pull request with a summary, validation results and screenshots for visual changes. Wait for the required CI check and maintainer review.
 
-Follow the [editorial guide](docs/editorial-guide.md) for article approval and scheduling. Do not commit generated output, secrets, personal profile links, tracking code or unpublished private information. Report security-sensitive concerns using [SECURITY.md](SECURITY.md).
+Follow the [editorial guide](docs/editorial-guide.md) for article approval and scheduling. Do not commit generated output, secrets, unapproved personal profile links, tracking code or unpublished private information. Report security-sensitive concerns using [SECURITY.md](SECURITY.md).

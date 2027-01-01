@@ -1,8 +1,8 @@
 <section class="article-share community-panel" aria-labelledby="share-heading" data-pagefind-ignore>
   <h2 id="share-heading">Share this article</h2>
   <div class="actions">
-    <a class="button secondary" href="https://twitter.com/intent/tweet?text={{ .Title | urlquery }}&amp;url={{ .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer">Share on X <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-    <a class="button secondary" href="https://bsky.app/intent/compose?text={{ printf "%s %s" .Title .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer">Share on Bluesky <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="button secondary" href="https://twitter.com/intent/tweet?text={{ .Title | urlquery }}&amp;url={{ .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer">{{ partial "social-icon.html" "x" }}Share on X <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="button secondary" href="https://bsky.app/intent/compose?text={{ printf "%s %s" .Title .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer">{{ partial "social-icon.html" "bluesky" }}Share on Bluesky <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     <button class="button secondary" type="button" data-copy-link="{{ .Permalink }}" hidden>Copy link</button>
   </div>
   <p class="share-status" role="status" aria-live="polite"></p>

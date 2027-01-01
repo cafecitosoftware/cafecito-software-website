@@ -11,7 +11,7 @@
 [![Visit website](https://img.shields.io/badge/visit-website-7B4B2A?style=for-the-badge&logo=githubpages&logoColor=white)](https://cafecitosoftware.github.io/cafecito-software-website/)
 [![Hugo CI](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/ci.yml/badge.svg)](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/ci.yml)
 [![Pages deployment](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/cafecitosoftware/cafecito-software-website/actions/workflows/deploy.yml)
-[![Version](https://img.shields.io/badge/version-v0.6.0-966342?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.7.0-966342?style=flat-square)](CHANGELOG.md)
 [![Hugo Extended](https://img.shields.io/badge/Hugo_Extended-0.147.9-FF4088?style=flat-square&logo=hugo&logoColor=white)](https://gohugo.io/)
 [![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Pagefind](https://img.shields.io/badge/search-Pagefind-6B705C?style=flat-square)](https://pagefind.app/)

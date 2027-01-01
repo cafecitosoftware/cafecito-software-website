@@ -15,7 +15,7 @@ Your selected light or dark theme may be saved in your browser's local storage. 
 
 ## External sites
 
-Links to external projects and social platforms are governed by their own privacy policies. This website has no account system or contact form.
+Links to external projects and social platforms open in a new tab and are governed by their own privacy policies. Social icons are served locally; visiting this website does not load social platform scripts. This website has no account system or contact form.
 
 ## Changes
 

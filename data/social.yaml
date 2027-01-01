@@ -1,2 +1,17 @@
-- name: GitHub
-  url: https://github.com/cafecitosoftware
+studio:
+  - name: Cafecito Software on GitHub
+    url: https://github.com/cafecitosoftware
+    icon: github
+bert:
+  - name: GitHub
+    url: https://github.com/bertcafecito
+    icon: github
+  - name: X
+    url: https://x.com/bertcafecito
+    icon: x
+  - name: Bluesky
+    url: https://bsky.app/profile/bertcafecito.bsky.social
+    icon: bluesky
+  - name: DEV Community
+    url: https://dev.to/bertcafecito
+    icon: dev
